@@ -1,0 +1,242 @@
+2023-10-10 02:42:40,196 - INFO: ================== Start working=========================
+2023-10-10 02:42:40,200 - INFO: ================== Robot to RCS =========================
+2023-10-10 02:42:40,200 - INFO: RCS Server: ws://localhost/dev-api/stomp
+2023-10-10 02:42:40,200 - INFO: Robot Name: Simulator01
+2023-10-10 02:42:40,200 - INFO: Robot Type: Ego500Simulator
+2023-10-10 02:42:40,200 - INFO: Robot ID: 8a805793fc2c4280a2650028f71926ce
+2023-10-10 02:42:40,200 - INFO: Robot Secret: 809e3f9ab1d1469f95947a1afc36c2e8
+2023-10-10 02:42:44,459 - INFO: Connect Error Robot Pause: socket is already closed.
+2023-10-10 02:42:44,459 - INFO: network fail
+2023-10-10 02:42:45,201 - INFO: not update watchdog, system exit
+2023-10-10 02:43:52,728 - INFO: ================== Start working=========================
+2023-10-10 02:43:52,728 - INFO: ================== Robot to RCS =========================
+2023-10-10 02:43:52,728 - INFO: RCS Server: ws://localhost/dev-api/stomp
+2023-10-10 02:43:52,728 - INFO: Robot Name: Simulator01
+2023-10-10 02:43:52,728 - INFO: Robot Type: Ego500Simulator
+2023-10-10 02:43:52,728 - INFO: Robot ID: 38aa8494cdb84b358518fe6ffded0032
+2023-10-10 02:43:52,728 - INFO: Robot Secret: 46307e24c2754d749e2843db6d6acb06
+2023-10-10 02:43:56,986 - INFO: Connect Error Robot Pause: socket is already closed.
+2023-10-10 02:43:56,986 - INFO: network fail
+2023-10-10 02:43:57,730 - INFO: not update watchdog, system exit
+2023-10-10 02:44:00,421 - INFO: ================== Start working=========================
+2023-10-10 02:44:00,422 - INFO: ================== Robot to RCS =========================
+2023-10-10 02:44:00,422 - INFO: RCS Server: ws://localhost/dev-api/stomp
+2023-10-10 02:44:00,422 - INFO: Robot Name: Simulator01
+2023-10-10 02:44:00,422 - INFO: Robot Type: Ego500Simulator
+2023-10-10 02:44:00,422 - INFO: Robot ID: 38aa8494cdb84b358518fe6ffded0032
+2023-10-10 02:44:00,422 - INFO: Robot Secret: 46307e24c2754d749e2843db6d6acb06
+2023-10-10 02:44:04,677 - INFO: Connect Error Robot Pause: socket is already closed.
+2023-10-10 02:44:04,677 - INFO: network fail
+2023-10-10 02:44:05,423 - INFO: not update watchdog, system exit
+2023-10-10 02:44:12,457 - INFO: ================== Start working=========================
+2023-10-10 02:44:12,457 - INFO: ================== Robot to RCS =========================
+2023-10-10 02:44:12,457 - INFO: RCS Server: ws://localhost/dev-api/stomp
+2023-10-10 02:44:12,457 - INFO: Robot Name: Simulator01
+2023-10-10 02:44:12,457 - INFO: Robot Type: Ego500Simulator
+2023-10-10 02:44:12,457 - INFO: Robot ID: 38aa8494cdb84b358518fe6ffded0032
+2023-10-10 02:44:12,457 - INFO: Robot Secret: 46307e24c2754d749e2843db6d6acb06
+2023-10-10 02:44:16,713 - INFO: Connect Error Robot Pause: socket is already closed.
+2023-10-10 02:44:16,713 - INFO: network fail
+2023-10-10 02:44:17,458 - INFO: not update watchdog, system exit
+2023-10-10 02:44:40,523 - INFO: ================== Start working=========================
+2023-10-10 02:44:40,523 - INFO: ================== Robot to RCS =========================
+2023-10-10 02:44:40,523 - INFO: RCS Server: ws://192.168.0.195:9080/prod-api/stomp
+2023-10-10 02:44:40,523 - INFO: Robot Name: AGV01
+2023-10-10 02:44:40,523 - INFO: Robot Type: Ego500
+2023-10-10 02:44:40,523 - INFO: Robot ID: 38aa8494cdb84b358518fe6ffded0032
+2023-10-10 02:44:40,523 - INFO: Robot Secret: 46307e24c2754d749e2843db6d6acb06
+2023-10-10 02:44:40,775 - INFO: network success
+2023-10-10 02:44:40,775 - INFO: send network: False
+2023-10-10 02:44:40,777 - INFO: raw response 420c040137020000
+2023-10-10 02:44:41,448 - INFO: command: {'uuid': '38aa8494cdb84b358518fe6ffded0032', 'cmd': 'relocation', 'data': {'point': {'pointId': None, 'mapId': None, 'map': {'mapId': None, 'deptId': None, 'dept': None, 'mapName': None, 'bg': None, 'identifier': 'jh3f', 'rectX': None, 'rectY': None, 'rectAngle': None, 'rectWidth': None, 'version': None, 'rectHeight': None, 'coordinateMode': None, 'trafficStrategy': None, 'remark': None, 'delFlag': None, 'createBy': None, 'createTime': None, 'updateBy': None, 'updateTime': None, 'points': None, 'paths': None, 'reflectors': None}, 'pointName': None, 'originalId': None, 'version': None, 'x': 4.081206321716309, 'y': -3.4858312606811523, 'theta': -1.6506825685501099, 'pointType': None, 'material': None, 'remark': None, 'delFlag': None, 'createBy': None, 'createTime': None, 'updateBy': None, 'updateTime': None}, 'wait': False, 'mapName': 'jh3f'}, 'timestamp': None}
+2023-10-10 02:44:41,448 - INFO: set robotState: RobotState.ACTING
+2023-10-10 02:44:41,448 - INFO: setActionType robotState = ACTING actionType = RELOCATIONING
+2023-10-10 02:44:41,448 - INFO: 地图名称jz5f
+2023-10-10 02:44:41,450 - INFO: raw response 5979040330030000
+2023-10-10 02:44:41,984 - INFO: setActionType robotState = IDLE actionType = IDLE
+2023-10-10 02:44:42,451 - INFO: raw response 75fd0405e0000000
+2023-10-10 02:44:42,453 - INFO: raw response 2568040640030000
+2023-10-10 02:44:42,453 - INFO: set robotState: RobotState.ACTING
+2023-10-10 02:44:42,453 - INFO: setActionType robotState = ACTING actionType = RELOCATIONING
+2023-10-10 02:44:42,453 - INFO: 地图名称jz5f
+2023-10-10 02:44:42,454 - INFO: raw response 7469040730030000
+2023-10-10 02:44:43,191 - INFO: 切图中
+2023-10-10 02:44:43,456 - INFO: raw response 1f01040ae0000000
+2023-10-10 02:44:43,457 - INFO: raw response 591c040b40030000
+2023-10-10 02:44:43,458 - INFO: set robotState: RobotState.ACTING
+2023-10-10 02:44:43,458 - INFO: setActionType robotState = ACTING actionType = RELOCATIONING
+2023-10-10 02:44:43,458 - INFO: 地图名称jz1f
+2023-10-10 02:44:43,459 - INFO: raw response 3385040c30030000
+2023-10-10 02:44:44,460 - INFO: raw response 3955040fe0000000
+2023-10-10 02:44:44,463 - INFO: raw response aab0041040030000
+2023-10-10 02:44:44,463 - INFO: set robotState: RobotState.ACTING
+2023-10-10 02:44:44,463 - INFO: setActionType robotState = ACTING actionType = RELOCATIONING
+2023-10-10 02:44:44,463 - INFO: 地图名称jz1f
+2023-10-10 02:44:44,465 - INFO: raw response fbb1041130030000
+2023-10-10 02:44:45,466 - INFO: raw response fa250413e0000000
+2023-10-10 02:44:45,468 - INFO: raw response 87a0041440030000
+2023-10-10 02:44:45,469 - INFO: set robotState: RobotState.ACTING
+2023-10-10 02:44:45,469 - INFO: setActionType robotState = ACTING actionType = RELOCATIONING
+2023-10-10 02:44:45,469 - INFO: 地图名称jz1f
+2023-10-10 02:44:45,471 - INFO: raw response d6a1041530030000
+2023-10-10 02:44:46,473 - INFO: raw response bdc90418e0000000
+2023-10-10 02:44:46,474 - INFO: raw response fbd4041940030000
+2023-10-10 02:44:46,474 - INFO: set robotState: RobotState.ACTING
+2023-10-10 02:44:46,474 - INFO: setActionType robotState = ACTING actionType = RELOCATIONING
+2023-10-10 02:44:46,474 - INFO: 地图名称jz5f
+2023-10-10 02:44:46,476 - INFO: raw response bc5d041a30030000
+2023-10-10 02:44:47,479 - INFO: raw response 9b9d041de0000000
+2023-10-10 02:44:47,480 - INFO: raw response cb08041e40030000
+2023-10-10 02:44:47,480 - INFO: set robotState: RobotState.ACTING
+2023-10-10 02:44:47,480 - INFO: setActionType robotState = ACTING actionType = RELOCATIONING
+2023-10-10 02:44:47,481 - INFO: 地图名称jh3f
+2023-10-10 02:44:47,481 - INFO: raw response 9a09041f30030000
+2023-10-10 02:44:48,484 - INFO: raw response 387c0421e0000000
+2023-10-10 02:44:48,487 - INFO: raw response 68e9042240030000
+2023-10-10 02:44:48,487 - INFO: set robotState: RobotState.ACTING
+2023-10-10 02:44:48,487 - INFO: setActionType robotState = ACTING actionType = RELOCATIONING
+2023-10-10 02:44:48,487 - INFO: 地图名称jz3f
+2023-10-10 02:44:48,494 - INFO: raw response 39e8042330030000
+2023-10-10 02:44:49,497 - INFO: raw response 08a00426e0000000
+2023-10-10 02:44:49,498 - INFO: raw response 4ebd042740030000
+2023-10-10 02:44:49,499 - INFO: set robotState: RobotState.ACTING
+2023-10-10 02:44:49,499 - INFO: setActionType robotState = ACTING actionType = RELOCATIONING
+2023-10-10 02:44:49,499 - INFO: 地图名称jz5f
+2023-10-10 02:44:49,502 - INFO: raw response 7e04042830030000
+2023-10-10 02:44:50,505 - INFO: raw response 74d4042be0000000
+2023-10-10 02:44:50,507 - INFO: raw response 0951042c40030000
+2023-10-10 02:44:50,507 - INFO: set robotState: RobotState.ACTING
+2023-10-10 02:44:50,507 - INFO: setActionType robotState = ACTING actionType = RELOCATIONING
+2023-10-10 02:44:50,507 - INFO: 地图名称jz4f
+2023-10-10 02:44:50,509 - INFO: raw response 5850042d30030000
+2023-10-10 02:44:51,510 - INFO: raw response 59c4042fe0000000
+2023-10-10 02:44:51,512 - INFO: raw response ca21043040030000
+2023-10-10 02:44:51,512 - INFO: set robotState: RobotState.ACTING
+2023-10-10 02:44:51,512 - INFO: setActionType robotState = ACTING actionType = RELOCATIONING
+2023-10-10 02:44:51,514 - INFO: 地图名称jz5f
+2023-10-10 02:44:51,515 - INFO: raw response 9b20043130030000
+2023-10-10 02:44:52,517 - INFO: raw response aa680434e0000000
+2023-10-10 02:44:52,518 - INFO: raw response ec75043540030000
+2023-10-10 02:44:52,518 - INFO: set robotState: RobotState.ACTING
+2023-10-10 02:44:52,518 - INFO: setActionType robotState = ACTING actionType = RELOCATIONING
+2023-10-10 02:44:52,518 - INFO: 地图名称jz5f
+2023-10-10 02:44:52,520 - INFO: raw response abfc043630030000
+2023-10-10 02:44:53,522 - INFO: raw response d61c0439e0000000
+2023-10-10 02:44:53,523 - INFO: raw response 8689043a40030000
+2023-10-10 02:44:53,523 - INFO: set robotState: RobotState.ACTING
+2023-10-10 02:44:53,523 - INFO: setActionType robotState = ACTING actionType = RELOCATIONING
+2023-10-10 02:44:53,523 - INFO: 地图名称jz1f
+2023-10-10 02:44:53,525 - INFO: raw response d788043b30030000
+2023-10-10 02:44:54,528 - INFO: raw response fb0c043de0000000
+2023-10-10 02:44:54,530 - INFO: raw response ab99043e40030000
+2023-10-10 02:44:54,530 - INFO: set robotState: RobotState.ACTING
+2023-10-10 02:44:54,530 - INFO: setActionType robotState = ACTING actionType = RELOCATIONING
+2023-10-10 02:44:54,530 - INFO: 地图名称jz5f
+2023-10-10 02:44:54,532 - INFO: raw response fa98043f30030000
+2023-10-10 02:44:55,536 - INFO: raw response 84030442e0000000
+2023-10-10 02:44:55,537 - INFO: raw response c21e044340030000
+2023-10-10 02:44:55,538 - INFO: set robotState: RobotState.ACTING
+2023-10-10 02:44:55,538 - INFO: setActionType robotState = ACTING actionType = RELOCATIONING
+2023-10-10 02:44:55,538 - INFO: 地图名称jz4f
+2023-10-10 02:44:55,539 - INFO: raw response a887044430030000
+2023-10-10 02:44:56,540 - INFO: raw response a2570447e0000000
+2023-10-10 02:44:56,541 - INFO: raw response 85f2044840030000
+2023-10-10 02:44:56,541 - INFO: set robotState: RobotState.ACTING
+2023-10-10 02:44:56,541 - INFO: setActionType robotState = ACTING actionType = RELOCATIONING
+2023-10-10 02:44:56,541 - INFO: 地图名称jz5f
+2023-10-10 02:44:56,543 - INFO: raw response d4f3044930030000
+2023-10-10 02:44:57,545 - INFO: raw response d567044be0000000
+2023-10-10 02:44:57,545 - INFO: raw response a8e2044c40030000
+2023-10-10 02:44:57,545 - INFO: set robotState: RobotState.ACTING
+2023-10-10 02:44:57,547 - INFO: setActionType robotState = ACTING actionType = RELOCATIONING
+2023-10-10 02:44:57,547 - INFO: 地图名称jz1f
+2023-10-10 02:44:57,548 - INFO: raw response f9e3044d30030000
+2023-10-10 02:44:58,553 - INFO: raw response 26cb0450e0000000
+2023-10-10 02:44:58,556 - INFO: raw response 60d6045140030000
+2023-10-10 02:44:58,557 - INFO: set robotState: RobotState.ACTING
+2023-10-10 02:44:58,557 - INFO: setActionType robotState = ACTING actionType = RELOCATIONING
+2023-10-10 02:44:58,557 - INFO: 地图名称jz4f
+2023-10-10 02:44:58,560 - INFO: raw response 275f045230030000
+2023-10-10 02:44:59,568 - INFO: raw response 009f0455e0000000
+2023-10-10 02:44:59,569 - INFO: raw response 500a045640030000
+2023-10-10 02:44:59,569 - INFO: set robotState: RobotState.ACTING
+2023-10-10 02:44:59,569 - INFO: setActionType robotState = ACTING actionType = RELOCATIONING
+2023-10-10 02:44:59,569 - INFO: 地图名称jz5f
+2023-10-10 02:44:59,571 - INFO: raw response 010b045730030000
+2023-10-10 02:45:00,573 - INFO: raw response 77af0459e0000000
+2023-10-10 02:45:00,574 - INFO: raw response 273a045a40030000
+2023-10-10 02:45:00,575 - INFO: set robotState: RobotState.ACTING
+2023-10-10 02:45:00,575 - INFO: setActionType robotState = ACTING actionType = RELOCATIONING
+2023-10-10 02:45:00,575 - INFO: 地图名称jz4f
+2023-10-10 02:45:00,576 - INFO: raw response 763b045b30030000
+2023-10-10 02:45:01,580 - INFO: raw response 4773045ee0000000
+2023-10-10 02:45:01,583 - INFO: raw response 016e045f40030000
+2023-10-10 02:45:01,583 - INFO: set robotState: RobotState.ACTING
+2023-10-10 02:45:01,583 - INFO: setActionType robotState = ACTING actionType = RELOCATIONING
+2023-10-10 02:45:01,583 - INFO: 地图名称jz5f
+2023-10-10 02:45:01,586 - INFO: raw response e506046030030000
+2023-10-10 02:45:02,595 - INFO: raw response efd60463e0000000
+2023-10-10 02:45:02,601 - INFO: raw response 9253046440030000
+2023-10-10 02:45:02,602 - INFO: set robotState: RobotState.ACTING
+2023-10-10 02:45:02,602 - INFO: setActionType robotState = ACTING actionType = RELOCATIONING
+2023-10-10 02:45:02,602 - INFO: 地图名称jz5f
+2023-10-10 02:45:02,606 - INFO: raw response c352046530030000
+2023-10-10 02:45:03,607 - INFO: raw response c2c60467e0000000
+2023-10-10 02:45:03,607 - INFO: raw response e563046840030000
+2023-10-10 02:45:03,607 - INFO: set robotState: RobotState.ACTING
+2023-10-10 02:45:03,607 - INFO: setActionType robotState = ACTING actionType = RELOCATIONING
+2023-10-10 02:45:03,607 - INFO: 地图名称jz1f
+2023-10-10 02:45:03,607 - INFO: raw response b462046930030000
+2023-10-10 02:45:04,614 - INFO: raw response 852a046ce0000000
+2023-10-10 02:45:04,614 - INFO: raw response c337046d40030000
+2023-10-10 02:45:04,614 - INFO: set robotState: RobotState.ACTING
+2023-10-10 02:45:04,614 - INFO: setActionType robotState = ACTING actionType = RELOCATIONING
+2023-10-10 02:45:04,614 - INFO: 地图名称jz3f
+2023-10-10 02:45:04,614 - INFO: raw response 84be046e30030000
+2023-10-10 02:45:05,620 - INFO: raw response 4d1e0471e0000000
+2023-10-10 02:45:05,621 - INFO: raw response 1d8b047240030000
+2023-10-10 02:45:05,621 - INFO: set robotState: RobotState.ACTING
+2023-10-10 02:45:05,621 - INFO: setActionType robotState = ACTING actionType = RELOCATIONING
+2023-10-10 02:45:05,622 - INFO: 地图名称jh3f
+2023-10-10 02:45:05,623 - INFO: raw response 4c8a047330030000
+2023-10-10 02:45:06,623 - INFO: raw response 600e0475e0000000
+2023-10-10 02:45:06,623 - INFO: raw response 309b047640030000
+2023-10-10 02:45:06,623 - INFO: set robotState: RobotState.ACTING
+2023-10-10 02:45:06,623 - INFO: setActionType robotState = ACTING actionType = RELOCATIONING
+2023-10-10 02:45:06,623 - INFO: 地图名称jz3f
+2023-10-10 02:45:06,623 - INFO: raw response 619a047730030000
+2023-10-10 02:45:22,994 - INFO: ================== Start working=========================
+2023-10-10 02:45:22,994 - INFO: ================== Robot to RCS =========================
+2023-10-10 02:45:22,994 - INFO: RCS Server: ws://192.168.0.195:9080/prod-api/stomp
+2023-10-10 02:45:22,994 - INFO: Robot Name: AGV01
+2023-10-10 02:45:22,994 - INFO: Robot Type: Ego500
+2023-10-10 02:45:22,995 - INFO: Robot ID: 38aa8494cdb84b358518fe6ffded0032
+2023-10-10 02:45:22,995 - INFO: Robot Secret: 46307e24c2754d749e2843db6d6acb06
+2023-10-10 02:45:23,246 - INFO: network success
+2023-10-10 02:45:23,246 - INFO: send network: False
+2023-10-10 02:45:23,248 - INFO: raw response 420c040137020000
+2023-10-10 02:45:23,927 - INFO: command: {'uuid': '38aa8494cdb84b358518fe6ffded0032', 'cmd': 'relocation', 'data': {'point': {'pointId': None, 'mapId': None, 'map': {'mapId': None, 'deptId': None, 'dept': None, 'mapName': None, 'bg': None, 'identifier': None, 'rectX': None, 'rectY': None, 'rectAngle': None, 'rectWidth': None, 'version': None, 'rectHeight': None, 'coordinateMode': None, 'trafficStrategy': None, 'remark': None, 'delFlag': None, 'createBy': None, 'createTime': None, 'updateBy': None, 'updateTime': None, 'points': None, 'paths': None, 'reflectors': None}, 'pointName': None, 'originalId': None, 'version': None, 'x': 4.081206321716309, 'y': -3.4858312606811523, 'theta': -1.6506825685501099, 'pointType': None, 'material': None, 'remark': None, 'delFlag': None, 'createBy': None, 'createTime': None, 'updateBy': None, 'updateTime': None}, 'wait': False, 'mapName': None}, 'timestamp': None}
+2023-10-10 02:45:23,928 - INFO: set robotState: RobotState.ACTING
+2023-10-10 02:45:23,928 - INFO: setActionType robotState = ACTING actionType = RELOCATIONING
+2023-10-10 02:45:23,928 - INFO: 地图名称jz1f
+2023-10-10 02:45:23,929 - INFO: raw response 5979040330030000
+2023-10-10 02:45:24,451 - INFO: 切图中
+2023-10-10 02:45:24,931 - INFO: raw response 75fd0405e0000000
+2023-10-10 02:45:24,932 - INFO: raw response 2568040640030000
+2023-10-10 02:45:52,825 - INFO: setActionType robotState = IDLE actionType = IDLE
+2023-10-10 02:46:24,934 - INFO: set robotState: RobotState.ACTING
+2023-10-10 02:46:24,935 - INFO: setActionType robotState = ACTING actionType = RELOCATIONING
+2023-10-10 02:46:24,935 - INFO: 地图名称jz4f
+2023-10-10 02:46:24,937 - INFO: raw response a2ea046b30030000
+2023-10-10 02:46:25,419 - INFO: 切图中
+2023-10-10 02:46:25,939 - INFO: raw response 8e6e046de0000000
+2023-10-10 02:46:25,940 - INFO: raw response defb046e40030000
+2023-10-10 02:46:38,093 - INFO: setActionType robotState = IDLE actionType = IDLE
+2023-10-10 02:47:25,941 - INFO: set robotState: RobotState.ACTING
+2023-10-10 02:47:25,941 - INFO: setActionType robotState = ACTING actionType = RELOCATIONING
+2023-10-10 02:47:25,941 - INFO: 地图名称jh3f
+2023-10-10 02:47:25,944 - INFO: raw response a64e04d330030000
+2023-10-10 02:47:26,389 - INFO: 切图中
+2023-10-10 02:47:26,944 - INFO: raw response 8aca04d5e0000000
+2023-10-10 02:47:26,946 - INFO: raw response da5f04d640030000
+2023-10-10 02:47:40,270 - INFO: setActionType robotState = IDLE actionType = IDLE

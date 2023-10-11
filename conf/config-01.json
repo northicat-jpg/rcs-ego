@@ -1,0 +1,11 @@
+{
+    "name":"AGV01",
+    "id":"38aa8494cdb84b358518fe6ffded0032",
+    "secret":"46307e24c2754d749e2843db6d6acb06",
+    "rcs":"ws://192.168.0.195:9080/prod-api/stomp",
+    "controller_ip":"192.168.31.7",
+    "controller_port":9331,
+    "map":"jz1f",
+    "min_height": 0.02,
+    "type": "Ego500"
+}

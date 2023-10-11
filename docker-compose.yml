@@ -1,0 +1,13 @@
+version: "3"
+
+services:
+  agv01:
+    image: rcs-client-all:v2022
+    restart: always
+    volumes:
+      - ".:/usr/src/app"
+      - "./conf/config-01.json:/usr/src/app/config.json"
+    networks:
+      - net
+networks:
+  net:

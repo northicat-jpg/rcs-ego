@@ -1,0 +1,4 @@
+crccheck
+websocket_client==0.57.0
+schedule
+modbus_tk

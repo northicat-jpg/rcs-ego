@@ -1,0 +1,285 @@
+2023-08-30 19:55:01,742 - INFO: ================== Start working=========================
+2023-08-30 19:55:01,743 - INFO: ================== Robot to RCS =========================
+2023-08-30 19:55:01,743 - INFO: RCS Server: ws://192.168.0.195:9080/prod-api/stomp
+2023-08-30 19:55:01,743 - INFO: Robot Name: AGV01
+2023-08-30 19:55:01,743 - INFO: Robot Type: Ego500
+2023-08-30 19:55:01,743 - INFO: Robot ID: 38aa8494cdb84b358518fe6ffded0032
+2023-08-30 19:55:01,743 - INFO: Robot Secret: 46307e24c2754d749e2843db6d6asyscb06
+2023-08-30 19:55:01,995 - INFO: network success
+2023-08-30 19:55:01,995 - INFO: send network: False
+2023-08-30 19:55:01,997 - INFO: raw response 420c040137020000
+2023-08-30 19:55:05,004 - INFO: network success
+2023-08-30 19:55:05,009 - INFO: send network: False
+2023-08-30 19:55:05,011 - INFO: raw response 5fc0040237020000
+2023-08-30 19:55:08,013 - INFO: network success
+2023-08-30 19:55:08,015 - INFO: send network: False
+2023-08-30 19:55:08,016 - INFO: raw response 5484040337020000
+2023-08-30 19:55:11,019 - INFO: network success
+2023-08-30 19:55:11,019 - INFO: send network: False
+2023-08-30 19:55:11,021 - INFO: raw response 6458040437020000
+2023-08-30 19:55:17,715 - INFO: ================== Start working=========================
+2023-08-30 19:55:17,716 - INFO: ================== Robot to RCS =========================
+2023-08-30 19:55:17,716 - INFO: RCS Server: ws://192.168.0.195:9080/prod-api/stomp
+2023-08-30 19:55:17,716 - INFO: Robot Name: AGV01
+2023-08-30 19:55:17,716 - INFO: Robot Type: Ego500
+2023-08-30 19:55:17,716 - INFO: Robot ID: 38aa8494cdb84b358518fe6ffded0032
+2023-08-30 19:55:17,716 - INFO: Robot Secret: 46307e24c2754d749e2843db6d6asyscb06
+2023-08-30 19:55:17,967 - INFO: network success
+2023-08-30 19:55:17,968 - INFO: send network: False
+2023-08-30 19:55:17,969 - INFO: raw response 420c040137020000
+2023-08-30 19:55:20,972 - INFO: network success
+2023-08-30 19:55:20,973 - INFO: send network: False
+2023-08-30 19:55:20,976 - INFO: raw response 5fc0040237020000
+2023-08-30 19:56:00,163 - INFO: ================== Start working=========================
+2023-08-30 19:56:00,163 - INFO: ================== Robot to RCS =========================
+2023-08-30 19:56:00,163 - INFO: RCS Server: ws://192.168.0.195:9080/prod-api/stomp
+2023-08-30 19:56:00,164 - INFO: Robot Name: AGV01
+2023-08-30 19:56:00,164 - INFO: Robot Type: Ego500
+2023-08-30 19:56:00,164 - INFO: Robot ID: 38aa8494cdb84b358518fe6ffded0032
+2023-08-30 19:56:00,164 - INFO: Robot Secret: 46307e24c2754d749e2843db6d6acb06
+2023-08-30 19:56:00,415 - INFO: network success
+2023-08-30 19:56:00,415 - INFO: send network: False
+2023-08-30 19:56:00,416 - INFO: raw response 420c040137020000
+2023-08-30 19:56:01,070 - INFO: command: {'uuid': '38aa8494cdb84b358518fe6ffded0032', 'cmd': 'relocation', 'data': {'point': {'pointId': None, 'mapId': None, 'map': {'mapId': None, 'deptId': None, 'dept': None, 'mapName': None, 'bg': None, 'identifier': 'jz1f', 'rectX': None, 'rectY': None, 'rectAngle': None, 'rectWidth': None, 'version': None, 'rectHeight': None, 'coordinateMode': None, 'trafficStrategy': None, 'remark': None, 'delFlag': None, 'createBy': None, 'createTime': None, 'updateBy': None, 'updateTime': None, 'points': None, 'paths': None, 'reflectors': None}, 'pointName': None, 'originalId': None, 'version': None, 'x': 3.912741184234619, 'y': -17.119779586791992, 'theta': 3.05513858795166, 'pointType': None, 'material': None, 'remark': None, 'delFlag': None, 'createBy': None, 'createTime': None, 'updateBy': None, 'updateTime': None}, 'wait': False, 'mapName': 'jz1f'}, 'timestamp': None}
+2023-08-30 19:56:01,070 - INFO: set robotState: RobotState.ACTING
+2023-08-30 19:56:01,070 - INFO: setActionType robotState = ACTING actionType = RELOCATIONING
+2023-08-30 19:56:01,072 - INFO: raw response 8dc40403f0000000
+2023-08-30 19:56:01,073 - INFO: send relocation point {'pointId': None, 'mapId': None, 'map': {'mapId': None, 'deptId': None, 'dept': None, 'mapName': None, 'bg': None, 'identifier': 'jz1f', 'rectX': None, 'rectY': None, 'rectAngle': None, 'rectWidth': None, 'version': None, 'rectHeight': None, 'coordinateMode': None, 'trafficStrategy': None, 'remark': None, 'delFlag': None, 'createBy': None, 'createTime': None, 'updateBy': None, 'updateTime': None, 'points': None, 'paths': None, 'reflectors': None}, 'pointName': None, 'originalId': None, 'version': None, 'x': 3.912741184234619, 'y': -17.119779586791992, 'theta': 3.05513858795166, 'pointType': None, 'material': None, 'remark': None, 'delFlag': None, 'createBy': None, 'createTime': None, 'updateBy': None, 'updateTime': None}
+2023-08-30 19:56:01,075 - INFO: raw response 69a5040430030000
+2023-08-30 19:56:01,077 - INFO: raw response 75fd0405e0000000
+2023-08-30 19:56:01,079 - INFO: raw response 2568040640030000
+2023-08-30 19:56:01,079 - INFO: command: {'uuid': '38aa8494cdb84b358518fe6ffded0032', 'cmd': 'powerOk', 'data': None, 'timestamp': '2023-08-30 11:56:00'}
+2023-08-30 19:56:10,165 - INFO: not update watchdog, system exit
+2023-08-30 20:05:03,522 - INFO: ================== Start working=========================
+2023-08-30 20:05:03,522 - INFO: ================== Robot to RCS =========================
+2023-08-30 20:05:03,522 - INFO: RCS Server: ws://192.168.0.195:9080/prod-api/stomp
+2023-08-30 20:05:03,522 - INFO: Robot Name: AGV01
+2023-08-30 20:05:03,522 - INFO: Robot Type: Ego500
+2023-08-30 20:05:03,522 - INFO: Robot ID: 38aa8494cdb84b358518fe6ffded0032
+2023-08-30 20:05:03,522 - INFO: Robot Secret: 46307e24c2754d749e2843db6d6acb06
+2023-08-30 20:05:03,774 - INFO: network success
+2023-08-30 20:05:03,775 - INFO: send network: False
+2023-08-30 20:05:03,778 - INFO: raw response 420c040137020000
+2023-08-30 20:05:04,426 - INFO: command: {'uuid': '38aa8494cdb84b358518fe6ffded0032', 'cmd': 'relocation', 'data': {'point': {'pointId': None, 'mapId': None, 'map': {'mapId': None, 'deptId': None, 'dept': None, 'mapName': None, 'bg': None, 'identifier': None, 'rectX': None, 'rectY': None, 'rectAngle': None, 'rectWidth': None, 'version': None, 'rectHeight': None, 'coordinateMode': None, 'trafficStrategy': None, 'remark': None, 'delFlag': None, 'createBy': None, 'createTime': None, 'updateBy': None, 'updateTime': None, 'points': None, 'paths': None, 'reflectors': None}, 'pointName': None, 'originalId': None, 'version': None, 'x': 3.7007648944854736, 'y': -17.04310417175293, 'theta': 0.0, 'pointType': None, 'material': None, 'remark': None, 'delFlag': None, 'createBy': None, 'createTime': None, 'updateBy': None, 'updateTime': None}, 'wait': False, 'mapName': None}, 'timestamp': None}
+2023-08-30 20:05:04,426 - INFO: set robotState: RobotState.ACTING
+2023-08-30 20:05:04,427 - INFO: setActionType robotState = ACTING actionType = RELOCATIONING
+2023-08-30 20:05:04,428 - INFO: raw response 8dc40403f0000000
+2023-08-30 20:05:04,429 - INFO: send relocation point {'pointId': None, 'mapId': None, 'map': {'mapId': None, 'deptId': None, 'dept': None, 'mapName': None, 'bg': None, 'identifier': None, 'rectX': None, 'rectY': None, 'rectAngle': None, 'rectWidth': None, 'version': None, 'rectHeight': None, 'coordinateMode': None, 'trafficStrategy': None, 'remark': None, 'delFlag': None, 'createBy': None, 'createTime': None, 'updateBy': None, 'updateTime': None, 'points': None, 'paths': None, 'reflectors': None}, 'pointName': None, 'originalId': None, 'version': None, 'x': 3.7007648944854736, 'y': -17.04310417175293, 'theta': 0.0, 'pointType': None, 'material': None, 'remark': None, 'delFlag': None, 'createBy': None, 'createTime': None, 'updateBy': None, 'updateTime': None}
+2023-08-30 20:05:04,429 - ERROR: error from callback <bound method Client._on_message of <stomp_ws.client.Client object at 0x000002B03000DA50>>: 'NoneType' object has no attribute 'encode'
+2023-08-30 20:05:04,438 - INFO: command: {'uuid': '38aa8494cdb84b358518fe6ffded0032', 'cmd': 'powerOk', 'data': None, 'timestamp': '2023-08-30 12:05:03'}
+2023-08-30 20:05:41,817 - INFO: ================== Start working=========================
+2023-08-30 20:05:41,817 - INFO: ================== Robot to RCS =========================
+2023-08-30 20:05:41,817 - INFO: RCS Server: ws://192.168.0.195:9080/prod-api/stomp
+2023-08-30 20:05:41,817 - INFO: Robot Name: AGV01
+2023-08-30 20:05:41,817 - INFO: Robot Type: Ego500
+2023-08-30 20:05:41,817 - INFO: Robot ID: 38aa8494cdb84b358518fe6ffded0032
+2023-08-30 20:05:41,818 - INFO: Robot Secret: 46307e24c2754d749e2843db6d6acb06
+2023-08-30 20:05:42,069 - INFO: network success
+2023-08-30 20:05:42,069 - INFO: send network: False
+2023-08-30 20:05:42,071 - INFO: raw response 420c040137020000
+2023-08-30 20:05:42,716 - INFO: command: {'uuid': '38aa8494cdb84b358518fe6ffded0032', 'cmd': 'relocation', 'data': {'point': {'pointId': None, 'mapId': None, 'map': {'mapId': None, 'deptId': None, 'dept': None, 'mapName': None, 'bg': None, 'identifier': None, 'rectX': None, 'rectY': None, 'rectAngle': None, 'rectWidth': None, 'version': None, 'rectHeight': None, 'coordinateMode': None, 'trafficStrategy': None, 'remark': None, 'delFlag': None, 'createBy': None, 'createTime': None, 'updateBy': None, 'updateTime': None, 'points': None, 'paths': None, 'reflectors': None}, 'pointName': None, 'originalId': None, 'version': None, 'x': 3.7007648944854736, 'y': -17.04310417175293, 'theta': 0.0, 'pointType': None, 'material': None, 'remark': None, 'delFlag': None, 'createBy': None, 'createTime': None, 'updateBy': None, 'updateTime': None}, 'wait': False, 'mapName': None}, 'timestamp': None}
+2023-08-30 20:05:42,716 - INFO: set robotState: RobotState.ACTING
+2023-08-30 20:05:42,716 - INFO: setActionType robotState = ACTING actionType = RELOCATIONING
+2023-08-30 20:05:42,719 - INFO: raw response 8dc40403f0000000
+2023-08-30 20:05:42,719 - INFO: send relocation point {'pointId': None, 'mapId': None, 'map': {'mapId': None, 'deptId': None, 'dept': None, 'mapName': None, 'bg': None, 'identifier': None, 'rectX': None, 'rectY': None, 'rectAngle': None, 'rectWidth': None, 'version': None, 'rectHeight': None, 'coordinateMode': None, 'trafficStrategy': None, 'remark': None, 'delFlag': None, 'createBy': None, 'createTime': None, 'updateBy': None, 'updateTime': None, 'points': None, 'paths': None, 'reflectors': None}, 'pointName': None, 'originalId': None, 'version': None, 'x': 3.7007648944854736, 'y': -17.04310417175293, 'theta': 0.0, 'pointType': None, 'material': None, 'remark': None, 'delFlag': None, 'createBy': None, 'createTime': None, 'updateBy': None, 'updateTime': None}
+2023-08-30 20:05:42,719 - ERROR: error from callback <bound method Client._on_message of <stomp_ws.client.Client object at 0x000002C6399CDA50>>: 'NoneType' object has no attribute 'encode'
+2023-08-30 20:05:42,721 - INFO: command: {'uuid': '38aa8494cdb84b358518fe6ffded0032', 'cmd': 'powerOk', 'data': None, 'timestamp': '2023-08-30 12:05:41'}
+2023-08-30 20:08:06,276 - INFO: ================== Start working=========================
+2023-08-30 20:08:06,276 - INFO: ================== Robot to RCS =========================
+2023-08-30 20:08:06,276 - INFO: RCS Server: ws://192.168.0.195:9080/prod-api/stomp
+2023-08-30 20:08:06,276 - INFO: Robot Name: AGV01
+2023-08-30 20:08:06,276 - INFO: Robot Type: Ego500
+2023-08-30 20:08:06,276 - INFO: Robot ID: 38aa8494cdb84b358518fe6ffded0032
+2023-08-30 20:08:06,276 - INFO: Robot Secret: 46307e24c2754d749e2843db6d6acb06
+2023-08-30 20:08:06,528 - INFO: network success
+2023-08-30 20:08:06,529 - INFO: send network: False
+2023-08-30 20:08:06,531 - INFO: raw response 420c040137020000
+2023-08-30 20:08:07,173 - INFO: command: {'uuid': '38aa8494cdb84b358518fe6ffded0032', 'cmd': 'relocation', 'data': {'point': {'pointId': None, 'mapId': None, 'map': {'mapId': None, 'deptId': None, 'dept': None, 'mapName': None, 'bg': None, 'identifier': None, 'rectX': None, 'rectY': None, 'rectAngle': None, 'rectWidth': None, 'version': None, 'rectHeight': None, 'coordinateMode': None, 'trafficStrategy': None, 'remark': None, 'delFlag': None, 'createBy': None, 'createTime': None, 'updateBy': None, 'updateTime': None, 'points': None, 'paths': None, 'reflectors': None}, 'pointName': None, 'originalId': None, 'version': None, 'x': 3.7007648944854736, 'y': -17.04310417175293, 'theta': 0.0, 'pointType': None, 'material': None, 'remark': None, 'delFlag': None, 'createBy': None, 'createTime': None, 'updateBy': None, 'updateTime': None}, 'wait': False, 'mapName': None}, 'timestamp': None}
+2023-08-30 20:08:07,173 - INFO: set robotState: RobotState.ACTING
+2023-08-30 20:08:07,173 - INFO: setActionType robotState = ACTING actionType = RELOCATIONING
+2023-08-30 20:08:07,176 - INFO: raw response 8dc40403f0000000
+2023-08-30 20:08:07,176 - INFO: send relocation point {'pointId': None, 'mapId': None, 'map': {'mapId': None, 'deptId': None, 'dept': None, 'mapName': None, 'bg': None, 'identifier': None, 'rectX': None, 'rectY': None, 'rectAngle': None, 'rectWidth': None, 'version': None, 'rectHeight': None, 'coordinateMode': None, 'trafficStrategy': None, 'remark': None, 'delFlag': None, 'createBy': None, 'createTime': None, 'updateBy': None, 'updateTime': None, 'points': None, 'paths': None, 'reflectors': None}, 'pointName': None, 'originalId': None, 'version': None, 'x': 3.7007648944854736, 'y': -17.04310417175293, 'theta': 0.0, 'pointType': None, 'material': None, 'remark': None, 'delFlag': None, 'createBy': None, 'createTime': None, 'updateBy': None, 'updateTime': None}
+2023-08-30 20:08:07,176 - ERROR: error from callback <bound method Client._on_message of <stomp_ws.client.Client object at 0x000001F59AC4DA50>>: 'NoneType' object has no attribute 'encode'
+2023-08-30 20:08:07,178 - INFO: command: {'uuid': '38aa8494cdb84b358518fe6ffded0032', 'cmd': 'powerOk', 'data': None, 'timestamp': '2023-08-30 12:08:06'}
+2023-08-30 21:49:30,024 - INFO: ================== Start working=========================
+2023-08-30 21:49:30,025 - INFO: ================== Robot to RCS =========================
+2023-08-30 21:49:30,025 - INFO: RCS Server: ws://192.168.0.195:9080/prod-api/stomp
+2023-08-30 21:49:30,025 - INFO: Robot Name: AGV01
+2023-08-30 21:49:30,025 - INFO: Robot Type: Ego500
+2023-08-30 21:49:30,025 - INFO: Robot ID: 38aa8494cdb84b358518fe6ffded0032
+2023-08-30 21:49:30,025 - INFO: Robot Secret: 46307e24c2754d749e2843db6d6acb06
+2023-08-30 21:49:30,277 - INFO: network success
+2023-08-30 21:49:30,277 - INFO: send network: False
+2023-08-30 21:49:30,278 - INFO: raw response 420c040137020000
+2023-08-30 21:49:30,930 - INFO: command: {'uuid': '38aa8494cdb84b358518fe6ffded0032', 'cmd': 'relocation', 'data': {'point': {'pointId': None, 'mapId': None, 'map': {'mapId': None, 'deptId': None, 'dept': None, 'mapName': None, 'bg': None, 'identifier': 'jz1f', 'rectX': None, 'rectY': None, 'rectAngle': None, 'rectWidth': None, 'version': None, 'rectHeight': None, 'coordinateMode': None, 'trafficStrategy': None, 'remark': None, 'delFlag': None, 'createBy': None, 'createTime': None, 'updateBy': None, 'updateTime': None, 'points': None, 'paths': None, 'reflectors': None}, 'pointName': None, 'originalId': None, 'version': None, 'x': 3.6891465187072754, 'y': -17.023731231689453, 'theta': 0.002123564714565873, 'pointType': None, 'material': None, 'remark': None, 'delFlag': None, 'createBy': None, 'createTime': None, 'updateBy': None, 'updateTime': None}, 'wait': False, 'mapName': 'jz1f'}, 'timestamp': None}
+2023-08-30 21:49:30,931 - INFO: set robotState: RobotState.ACTING
+2023-08-30 21:49:30,931 - INFO: setActionType robotState = ACTING actionType = RELOCATIONING
+2023-08-30 21:49:30,932 - INFO: raw response 8dc40403f0000000
+2023-08-30 21:49:30,933 - INFO: send relocation point {'pointId': None, 'mapId': None, 'map': {'mapId': None, 'deptId': None, 'dept': None, 'mapName': None, 'bg': None, 'identifier': 'jz1f', 'rectX': None, 'rectY': None, 'rectAngle': None, 'rectWidth': None, 'version': None, 'rectHeight': None, 'coordinateMode': None, 'trafficStrategy': None, 'remark': None, 'delFlag': None, 'createBy': None, 'createTime': None, 'updateBy': None, 'updateTime': None, 'points': None, 'paths': None, 'reflectors': None}, 'pointName': None, 'originalId': None, 'version': None, 'x': 3.6891465187072754, 'y': -17.023731231689453, 'theta': 0.002123564714565873, 'pointType': None, 'material': None, 'remark': None, 'delFlag': None, 'createBy': None, 'createTime': None, 'updateBy': None, 'updateTime': None}
+2023-08-30 21:49:30,934 - INFO: raw response 69a5040430030000
+2023-08-30 21:49:30,937 - INFO: raw response 75fd0405e0000000
+2023-08-30 21:49:30,938 - INFO: raw response 2568040640030000
+2023-08-30 21:49:30,939 - INFO: command: {'uuid': '38aa8494cdb84b358518fe6ffded0032', 'cmd': 'powerOk', 'data': None, 'timestamp': '2023-08-30 13:49:30'}
+2023-08-30 21:50:00,439 - INFO: setActionType robotState = IDLE actionType = IDLE
+2023-08-30 21:50:08,672 - INFO: command: {'uuid': '38aa8494cdb84b358518fe6ffded0032', 'cmd': 'lift', 'data': {'height': 1}, 'timestamp': '2023-08-30 13:50:07'}
+2023-08-30 21:50:08,672 - INFO: send lift: 1.0 True
+2023-08-30 21:50:08,672 - INFO: current height: 0.3768076705932617
+2023-08-30 21:50:08,672 - INFO: set robotState: RobotState.ACTING
+2023-08-30 21:50:08,672 - INFO: setActionType robotState = ACTING actionType = LIFTING
+2023-08-30 21:50:08,672 - INFO: send lift: 1.0
+2023-08-30 21:50:08,674 - INFO: raw response fbe2044580060000
+2023-08-30 21:50:08,886 - INFO: 当前高度: 0.3768076705932617
+2023-08-30 21:50:08,886 - INFO: setActionType robotState = IDLE actionType = IDLE
+2023-08-30 21:50:17,388 - INFO: command: {'uuid': '38aa8494cdb84b358518fe6ffded0032', 'cmd': 'lift', 'data': {'height': -1}, 'timestamp': '2023-08-30 13:50:16'}
+2023-08-30 21:50:17,388 - INFO: send lift: -1.0 True
+2023-08-30 21:50:17,389 - INFO: current height: 0.3768075180053711
+2023-08-30 21:50:17,389 - INFO: set robotState: RobotState.ACTING
+2023-08-30 21:50:17,389 - INFO: setActionType robotState = ACTING actionType = LIFTING
+2023-08-30 21:50:17,389 - INFO: send lift: -1.0
+2023-08-30 21:50:17,390 - INFO: raw response 4fa2045580060000
+2023-08-30 21:50:17,939 - INFO: 当前高度: 0.3703355026245117
+2023-08-30 21:50:17,939 - INFO: setActionType robotState = IDLE actionType = IDLE
+2023-08-30 21:51:48,112 - INFO: command: {'uuid': '38aa8494cdb84b358518fe6ffded0032', 'cmd': 'lift', 'data': {'height': 1}, 'timestamp': '2023-08-30 13:51:47'}
+2023-08-30 21:51:48,112 - INFO: send lift: 1.0 True
+2023-08-30 21:51:48,112 - INFO: current height: 0.022913832664489747
+2023-08-30 21:51:48,112 - INFO: set robotState: RobotState.ACTING
+2023-08-30 21:51:48,112 - INFO: setActionType robotState = ACTING actionType = LIFTING
+2023-08-30 21:51:48,113 - INFO: send lift: 1.0
+2023-08-30 21:51:48,114 - INFO: raw response 404204ec80060000
+2023-08-30 21:51:48,432 - INFO: 当前高度: 0.024940500259399416
+2023-08-30 21:51:49,041 - INFO: 当前高度: 0.04185466766357422
+2023-08-30 21:51:49,645 - INFO: 当前高度: 0.07258200168609619
+2023-08-30 21:51:50,248 - INFO: 当前高度: 0.10294233322143555
+2023-08-30 21:51:50,850 - INFO: 当前高度: 0.13237766265869141
+2023-08-30 21:51:51,454 - INFO: 当前高度: 0.1636913299560547
+2023-08-30 21:51:52,057 - INFO: 当前高度: 0.1939946746826172
+2023-08-30 21:51:52,660 - INFO: 当前高度: 0.22398265838623047
+2023-08-30 21:51:53,265 - INFO: 当前高度: 0.2541975021362305
+2023-08-30 21:51:53,869 - INFO: 当前高度: 0.28324050903320314
+2023-08-30 21:51:54,472 - INFO: 当前高度: 0.3137859916687012
+2023-08-30 21:51:55,075 - INFO: 当前高度: 0.3447940063476563
+2023-08-30 21:51:55,678 - INFO: 当前高度: 0.36942249298095703
+2023-08-30 21:51:55,678 - INFO: setActionType robotState = IDLE actionType = IDLE
+2023-08-30 21:56:41,462 - INFO: ================== Start working=========================
+2023-08-30 21:56:41,462 - INFO: ================== Robot to RCS =========================
+2023-08-30 21:56:41,462 - INFO: RCS Server: ws://192.168.0.195:9080/prod-api/stomp
+2023-08-30 21:56:41,462 - INFO: Robot Name: AGV01
+2023-08-30 21:56:41,462 - INFO: Robot Type: Ego500
+2023-08-30 21:56:41,462 - INFO: Robot ID: 38aa8494cdb84b358518fe6ffded0032
+2023-08-30 21:56:41,462 - INFO: Robot Secret: 46307e24c2754d749e2843db6d6acb06
+2023-08-30 21:56:41,714 - INFO: network success
+2023-08-30 21:56:41,714 - INFO: send network: False
+2023-08-30 21:56:41,716 - INFO: raw response 420c040137020000
+2023-08-30 21:56:42,358 - INFO: command: {'uuid': '38aa8494cdb84b358518fe6ffded0032', 'cmd': 'relocation', 'data': {'point': {'pointId': None, 'mapId': None, 'map': {'mapId': None, 'deptId': None, 'dept': None, 'mapName': None, 'bg': None, 'identifier': 'jz1f', 'rectX': None, 'rectY': None, 'rectAngle': None, 'rectWidth': None, 'version': None, 'rectHeight': None, 'coordinateMode': None, 'trafficStrategy': None, 'remark': None, 'delFlag': None, 'createBy': None, 'createTime': None, 'updateBy': None, 'updateTime': None, 'points': None, 'paths': None, 'reflectors': None}, 'pointName': None, 'originalId': None, 'version': None, 'x': 3.689150094985962, 'y': -17.023700714111328, 'theta': 0.002123534679412842, 'pointType': None, 'material': None, 'remark': None, 'delFlag': None, 'createBy': None, 'createTime': None, 'updateBy': None, 'updateTime': None}, 'wait': False, 'mapName': 'jz1f'}, 'timestamp': None}
+2023-08-30 21:56:42,358 - INFO: set robotState: RobotState.ACTING
+2023-08-30 21:56:42,358 - INFO: setActionType robotState = ACTING actionType = RELOCATIONING
+2023-08-30 21:56:42,360 - INFO: raw response 8dc40403f0000000
+2023-08-30 21:56:42,360 - INFO: send relocation point {'pointId': None, 'mapId': None, 'map': {'mapId': None, 'deptId': None, 'dept': None, 'mapName': None, 'bg': None, 'identifier': 'jz1f', 'rectX': None, 'rectY': None, 'rectAngle': None, 'rectWidth': None, 'version': None, 'rectHeight': None, 'coordinateMode': None, 'trafficStrategy': None, 'remark': None, 'delFlag': None, 'createBy': None, 'createTime': None, 'updateBy': None, 'updateTime': None, 'points': None, 'paths': None, 'reflectors': None}, 'pointName': None, 'originalId': None, 'version': None, 'x': 3.689150094985962, 'y': -17.023700714111328, 'theta': 0.002123534679412842, 'pointType': None, 'material': None, 'remark': None, 'delFlag': None, 'createBy': None, 'createTime': None, 'updateBy': None, 'updateTime': None}
+2023-08-30 21:56:42,363 - INFO: raw response 69a5040430030000
+2023-08-30 21:56:42,364 - INFO: raw response 75fd0405e0000000
+2023-08-30 21:56:42,365 - INFO: raw response 2568040640030000
+2023-08-30 21:56:42,366 - INFO: command: {'uuid': '38aa8494cdb84b358518fe6ffded0032', 'cmd': 'powerOk', 'data': None, 'timestamp': '2023-08-30 13:56:41'}
+2023-08-30 21:57:12,498 - INFO: setActionType robotState = IDLE actionType = IDLE
+2023-08-30 21:57:21,622 - INFO: command: {'uuid': '38aa8494cdb84b358518fe6ffded0032', 'cmd': 'lift', 'data': {'height': 1}, 'timestamp': '2023-08-30 13:57:20'}
+2023-08-30 21:57:21,622 - INFO: send lift: 1.0 True
+2023-08-30 21:57:21,622 - INFO: current height: 0.3762651824951172
+2023-08-30 21:57:21,622 - INFO: set robotState: RobotState.ACTING
+2023-08-30 21:57:21,622 - INFO: setActionType robotState = ACTING actionType = LIFTING
+2023-08-30 21:57:21,622 - INFO: send lift: 1.0
+2023-08-30 21:57:21,623 - INFO: raw response 8796044880060000
+2023-08-30 21:57:22,153 - INFO: setActionType robotState = IDLE actionType = IDLE
+2023-08-30 21:57:29,313 - INFO: command: {'uuid': '38aa8494cdb84b358518fe6ffded0032', 'cmd': 'lift', 'data': {'height': -1}, 'timestamp': '2023-08-30 13:57:28'}
+2023-08-30 21:57:29,313 - INFO: send lift: -1.0 True
+2023-08-30 21:57:29,313 - INFO: current height: 0.3762648391723633
+2023-08-30 21:57:29,314 - INFO: set robotState: RobotState.ACTING
+2023-08-30 21:57:29,314 - INFO: setActionType robotState = ACTING actionType = WAIT_DOWN
+2023-08-30 21:57:29,314 - INFO: send lift: -1.0
+2023-08-30 21:57:29,316 - INFO: raw response 4fa2045580060000
+2023-08-30 21:57:37,632 - INFO: setActionType robotState = IDLE actionType = IDLE
+2023-08-30 21:58:14,235 - INFO: command: {'uuid': '38aa8494cdb84b358518fe6ffded0032', 'cmd': 'lift', 'data': {'height': 1}, 'timestamp': '2023-08-30 13:58:13'}
+2023-08-30 21:58:14,235 - INFO: send lift: 1.0 True
+2023-08-30 21:58:14,235 - INFO: current height: 0.022390332221984863
+2023-08-30 21:58:14,235 - INFO: set robotState: RobotState.ACTING
+2023-08-30 21:58:14,235 - INFO: setActionType robotState = ACTING actionType = LIFTING
+2023-08-30 21:58:14,236 - INFO: send lift: 1.0
+2023-08-30 21:58:14,237 - INFO: raw response 487d049f80060000
+2023-08-30 21:58:21,691 - INFO: setActionType robotState = IDLE actionType = IDLE
+2023-08-30 21:58:41,665 - INFO: command: {'uuid': '38aa8494cdb84b358518fe6ffded0032', 'cmd': 'lift', 'data': {'height': -1}, 'timestamp': '2023-08-30 13:58:40'}
+2023-08-30 21:58:41,665 - INFO: send lift: -1.0 True
+2023-08-30 21:58:41,665 - INFO: current height: 0.37754135131835936
+2023-08-30 21:58:41,665 - INFO: set robotState: RobotState.ACTING
+2023-08-30 21:58:41,665 - INFO: setActionType robotState = ACTING actionType = WAIT_DOWN
+2023-08-30 21:58:41,666 - INFO: send lift: -1.0
+2023-08-30 21:58:41,668 - INFO: raw response 365b04ce80060000
+2023-08-30 21:58:50,450 - INFO: setActionType robotState = IDLE actionType = IDLE
+2023-08-31 00:12:13,972 - INFO: ================== Start working=========================
+2023-08-31 00:12:13,972 - INFO: ================== Robot to RCS =========================
+2023-08-31 00:12:13,973 - INFO: RCS Server: ws://192.168.0.195:9080/prod-api/stomp
+2023-08-31 00:12:13,973 - INFO: Robot Name: AGV01
+2023-08-31 00:12:13,973 - INFO: Robot Type: Ego500
+2023-08-31 00:12:13,973 - INFO: Robot ID: 38aa8494cdb84b358518fe6ffded0032
+2023-08-31 00:12:13,973 - INFO: Robot Secret: 46307e24c2754d749e2843db6d6acb06
+2023-08-31 00:12:14,224 - INFO: network success
+2023-08-31 00:12:14,224 - INFO: send network: False
+2023-08-31 00:12:14,226 - INFO: raw response 420c040137020000
+2023-08-31 00:12:14,880 - INFO: command: {'uuid': '38aa8494cdb84b358518fe6ffded0032', 'cmd': 'relocation', 'data': {'point': {'pointId': None, 'mapId': None, 'map': {'mapId': None, 'deptId': None, 'dept': None, 'mapName': None, 'bg': None, 'identifier': 'jz1f', 'rectX': None, 'rectY': None, 'rectAngle': None, 'rectWidth': None, 'version': None, 'rectHeight': None, 'coordinateMode': None, 'trafficStrategy': None, 'remark': None, 'delFlag': None, 'createBy': None, 'createTime': None, 'updateBy': None, 'updateTime': None, 'points': None, 'paths': None, 'reflectors': None}, 'pointName': None, 'originalId': None, 'version': None, 'x': 3.725553035736084, 'y': -17.0296630859375, 'theta': -0.005047420971095562, 'pointType': None, 'material': None, 'remark': None, 'delFlag': None, 'createBy': None, 'createTime': None, 'updateBy': None, 'updateTime': None}, 'wait': False, 'mapName': 'jz1f'}, 'timestamp': None}
+2023-08-31 00:12:14,880 - INFO: set robotState: RobotState.ACTING
+2023-08-31 00:12:14,880 - INFO: setActionType robotState = ACTING actionType = RELOCATIONING
+2023-08-31 00:12:14,882 - INFO: raw response 8dc40403f0000000
+2023-08-31 00:12:14,883 - INFO: send relocation point {'pointId': None, 'mapId': None, 'map': {'mapId': None, 'deptId': None, 'dept': None, 'mapName': None, 'bg': None, 'identifier': 'jz1f', 'rectX': None, 'rectY': None, 'rectAngle': None, 'rectWidth': None, 'version': None, 'rectHeight': None, 'coordinateMode': None, 'trafficStrategy': None, 'remark': None, 'delFlag': None, 'createBy': None, 'createTime': None, 'updateBy': None, 'updateTime': None, 'points': None, 'paths': None, 'reflectors': None}, 'pointName': None, 'originalId': None, 'version': None, 'x': 3.725553035736084, 'y': -17.0296630859375, 'theta': -0.005047420971095562, 'pointType': None, 'material': None, 'remark': None, 'delFlag': None, 'createBy': None, 'createTime': None, 'updateBy': None, 'updateTime': None}
+2023-08-31 00:12:14,885 - INFO: raw response 69a5040430030000
+2023-08-31 00:12:14,886 - INFO: raw response 75fd0405e0000000
+2023-08-31 00:12:14,888 - INFO: raw response 2568040640030000
+2023-08-31 00:12:14,888 - INFO: command: {'uuid': '38aa8494cdb84b358518fe6ffded0032', 'cmd': 'powerOk', 'data': None, 'timestamp': '2023-08-30 16:12:14'}
+2023-08-31 00:12:45,640 - INFO: setActionType robotState = IDLE actionType = IDLE
+2023-08-31 00:13:52,774 - INFO: command: {'uuid': '38aa8494cdb84b358518fe6ffded0032', 'cmd': 'rotate', 'data': {'value': -100}, 'timestamp': '2023-08-30 16:13:52'}
+2023-08-31 00:13:52,775 - INFO: send rotate: -100
+2023-08-31 00:13:52,775 - INFO: set robotState: RobotState.ACTING
+2023-08-31 00:13:52,775 - INFO: setActionType robotState = ACTING actionType = WAIT_ROTATE
+2023-08-31 00:13:52,777 - INFO: raw response 42ec04a988060000
+2023-08-31 00:13:54,778 - INFO: setActionType robotState = IDLE actionType = IDLE
+2023-08-31 00:14:05,020 - INFO: command: {'uuid': '38aa8494cdb84b358518fe6ffded0032', 'cmd': 'rotate', 'data': {'value': 1.5707}, 'timestamp': '2023-08-30 16:14:04'}
+2023-08-31 00:14:05,021 - INFO: send rotate: 1.5707
+2023-08-31 00:14:05,021 - INFO: set robotState: RobotState.ACTING
+2023-08-31 00:14:05,021 - INFO: setActionType robotState = ACTING actionType = WAIT_ROTATE
+2023-08-31 00:14:05,022 - INFO: raw response c67004be88060000
+2023-08-31 00:14:07,024 - INFO: setActionType robotState = IDLE actionType = IDLE
+2023-08-31 00:14:19,299 - INFO: command: {'uuid': '38aa8494cdb84b358518fe6ffded0032', 'cmd': 'rotate', 'data': {'value': -100}, 'timestamp': '2023-08-30 16:14:18'}
+2023-08-31 00:14:19,300 - INFO: send rotate: -100
+2023-08-31 00:14:19,300 - INFO: set robotState: RobotState.ACTING
+2023-08-31 00:14:19,300 - INFO: setActionType robotState = ACTING actionType = WAIT_ROTATE
+2023-08-31 00:14:19,302 - INFO: raw response 36a704d788060000
+2023-08-31 00:14:21,303 - INFO: setActionType robotState = IDLE actionType = IDLE
+2023-08-31 00:14:54,015 - INFO: ================== Start working=========================
+2023-08-31 00:14:54,016 - INFO: ================== Robot to RCS =========================
+2023-08-31 00:14:54,016 - INFO: RCS Server: ws://192.168.0.195:9080/prod-api/stomp
+2023-08-31 00:14:54,016 - INFO: Robot Name: AGV01
+2023-08-31 00:14:54,016 - INFO: Robot Type: Ego500
+2023-08-31 00:14:54,016 - INFO: Robot ID: 38aa8494cdb84b358518fe6ffded0032
+2023-08-31 00:14:54,016 - INFO: Robot Secret: 46307e24c2754d749e2843db6d6acb06
+2023-08-31 00:14:54,267 - INFO: network success
+2023-08-31 00:14:54,267 - INFO: send network: False
+2023-08-31 00:14:54,269 - INFO: raw response 420c040137020000
+2023-08-31 00:14:54,932 - INFO: command: {'uuid': '38aa8494cdb84b358518fe6ffded0032', 'cmd': 'relocation', 'data': {'point': {'pointId': None, 'mapId': None, 'map': {'mapId': None, 'deptId': None, 'dept': None, 'mapName': None, 'bg': None, 'identifier': 'jz1f', 'rectX': None, 'rectY': None, 'rectAngle': None, 'rectWidth': None, 'version': None, 'rectHeight': None, 'coordinateMode': None, 'trafficStrategy': None, 'remark': None, 'delFlag': None, 'createBy': None, 'createTime': None, 'updateBy': None, 'updateTime': None, 'points': None, 'paths': None, 'reflectors': None}, 'pointName': None, 'originalId': None, 'version': None, 'x': 3.7239885330200195, 'y': -17.029699325561523, 'theta': -0.005068391561508179, 'pointType': None, 'material': None, 'remark': None, 'delFlag': None, 'createBy': None, 'createTime': None, 'updateBy': None, 'updateTime': None}, 'wait': False, 'mapName': 'jz1f'}, 'timestamp': None}
+2023-08-31 00:14:54,932 - INFO: set robotState: RobotState.ACTING
+2023-08-31 00:14:54,932 - INFO: setActionType robotState = ACTING actionType = RELOCATIONING
+2023-08-31 00:14:54,933 - INFO: raw response 8dc40403f0000000
+2023-08-31 00:14:54,933 - INFO: send relocation point {'pointId': None, 'mapId': None, 'map': {'mapId': None, 'deptId': None, 'dept': None, 'mapName': None, 'bg': None, 'identifier': 'jz1f', 'rectX': None, 'rectY': None, 'rectAngle': None, 'rectWidth': None, 'version': None, 'rectHeight': None, 'coordinateMode': None, 'trafficStrategy': None, 'remark': None, 'delFlag': None, 'createBy': None, 'createTime': None, 'updateBy': None, 'updateTime': None, 'points': None, 'paths': None, 'reflectors': None}, 'pointName': None, 'originalId': None, 'version': None, 'x': 3.7239885330200195, 'y': -17.029699325561523, 'theta': -0.005068391561508179, 'pointType': None, 'material': None, 'remark': None, 'delFlag': None, 'createBy': None, 'createTime': None, 'updateBy': None, 'updateTime': None}
+2023-08-31 00:14:54,935 - INFO: raw response 69a5040430030000
+2023-08-31 00:14:54,935 - INFO: raw response 75fd0405e0000000
+2023-08-31 00:14:54,936 - INFO: raw response 2568040640030000
+2023-08-31 00:14:54,937 - INFO: command: {'uuid': '38aa8494cdb84b358518fe6ffded0032', 'cmd': 'powerOk', 'data': None, 'timestamp': '2023-08-30 16:14:54'}
+2023-08-31 00:15:25,669 - INFO: setActionType robotState = IDLE actionType = IDLE
+2023-08-31 00:15:37,739 - INFO: command: {'uuid': '38aa8494cdb84b358518fe6ffded0032', 'cmd': 'rotate', 'data': {'value': 1.5707}, 'timestamp': '2023-08-30 16:15:36'}
+2023-08-31 00:15:37,739 - INFO: send rotate: 1.5707
+2023-08-31 00:15:37,739 - INFO: set robotState: RobotState.ACTING
+2023-08-31 00:15:37,740 - INFO: setActionType robotState = ACTING actionType = WAIT_ROTATE
+2023-08-31 00:15:37,741 - INFO: raw response 441a044d88060000
+2023-08-31 00:15:42,742 - INFO: setActionType robotState = IDLE actionType = IDLE
+2023-08-31 00:16:09,512 - INFO: command: {'uuid': '38aa8494cdb84b358518fe6ffded0032', 'cmd': 'rotate', 'data': {'value': -100}, 'timestamp': '2023-08-30 16:16:08'}
+2023-08-31 00:16:09,512 - INFO: send rotate: -100
+2023-08-31 00:16:09,513 - INFO: set robotState: RobotState.ACTING
+2023-08-31 00:16:09,513 - INFO: setActionType robotState = ACTING actionType = WAIT_ROTATE
+2023-08-31 00:16:09,514 - INFO: raw response 6ed5048388060000
+2023-08-31 00:16:14,515 - INFO: setActionType robotState = IDLE actionType = IDLE
+2023-08-31 00:17:04,027 - INFO: not update watchdog, system exit
