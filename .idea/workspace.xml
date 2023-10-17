@@ -4,7 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="5623e9db-898c-41d1-9a19-381873bd1610" name="Default Changelist" comment="" />
+    <list default="true" id="5623e9db-898c-41d1-9a19-381873bd1610" name="Default Changelist" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Ego500.py" beforeDir="false" afterPath="$PROJECT_DIR$/Ego500.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client.py" beforeDir="false" afterPath="$PROJECT_DIR$/client.py" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -116,6 +120,8 @@
       <workItem from="1696510630168" duration="16969000" />
       <workItem from="1697011506434" duration="1976000" />
       <workItem from="1697029960263" duration="404000" />
+      <workItem from="1697030375415" duration="332000" />
+      <workItem from="1697441713664" duration="8460000" />
     </task>
     <servers />
   </component>

@@ -45,6 +45,8 @@ class EGO500(object):
         self.status = {"id": self.id, "state": self.robotState.value, "online": True, "button00": 1, "button01": 1,
                        "energyLevel": 0, "currentSpeed": 0}
         self.status["defaultMaxSpeed"] = 1
+        self.status["mapSwitchFlag"] = 0
+        self.status["mapIdentifier"] = ""
         self.maxSpeed = -1
         t1 = threading.Thread(target=self.loop_send, name="LoopSendThread")
         t1.start()
@@ -262,21 +264,6 @@ class EGO500(object):
             self.barcode = str(self.read_uint32(data, 226))
             self.status["model"] = int(self.read_byte(data, 234))
 
-            if self.actionType == ActionType.WAIT_SMART_LIFTING:
-                if (self.status["smartHeight"] == -1):
-                    self.setActionType(ActionType.IDLE)
-
-            if self.actionType == ActionType.WAIT_DETECT_PALLET:
-                if (self.status["detectPallet"] == -1):
-                    self.setActionType(ActionType.IDLE)
-                    self.closeDetectPallet()
-
-            if self.actionType == ActionType.RELOCATIONING:
-                if self.status["mapSwitchFlag"] == 2:
-                    logging.info("切图中")
-                if self.status["mapSwitchFlag"] == 1:
-                    self.setActionType(ActionType.IDLE)
-
             # 0 255 空闲
             if (state == 255) or (state == 0):
                 self.isStatic = True
@@ -284,23 +271,14 @@ class EGO500(object):
                     if self.robotState == RobotState.MOVING:
                         logging.info("change moved ,state " + str(state) + "robotState " + str(self.robotState))
                         self.setRobotState(RobotState.MOVED)
-                else:  # 其他模式空闲为其他
-                    logging.info("change idel ,state " + str(state) + "robotState " + str(self.robotState))
-                    self.setRobotState(RobotState.IDLE)
+
             #  1 运行 2生成路线
             elif (state == 1) or (state == 2):
                 # 正在移动
                 self.isStatic = False
                 if (self.actionType != ActionType.PICKING):
                     self.setRobotState(RobotState.MOVING)
-            else:
-                self.isStatic = False
-                logging.info("返回未知状态 => " + str(state))
-                self.setRobotState(RobotState.IDLE)
 
-            # 手动模式
-            if (mode == 1) and (self.robotState != RobotState.IDLE):
-                self.setActionType(ActionType.IDLE)
 
             # 错误模式
             if (mode == 3):
@@ -339,6 +317,20 @@ class EGO500(object):
         time.sleep(1)
         self.send_relocation_init()
         self.send_relocation_start()
+        count = 0
+        while(True):
+            time.sleep(3)
+            count = count + 1
+            if (count > 30):
+                logging.info("切图超时")
+                return
+            if self.status["mapSwitchFlag"] == 2:
+                logging.info("切图中")
+                continue
+            if (self.status["mapSwitchFlag"] == 1) and (self.status["mapIdentifier"] == mapName):
+                logging.info("切图成功: " + mapName)
+                self.setActionType(ActionType.IDLE)
+                return
 
     def send_relocation_point(self, point):
         sn = self.get_sn()
@@ -441,7 +433,7 @@ class EGO500(object):
         if (type == ActionType.IDLE):
             self.setRobotState(RobotState.IDLE)
             self.rawSetActionType(ActionType.IDLE)
-        logging.info("setActionType " + "robotState = " + str(self.robotState._name_) + " actionType = " + str(
+        logging.info("setActionType robotState = " + str(self.robotState._name_) + " actionType = " + str(
             self.actionType._name_))
 
     # 移动
@@ -581,10 +573,6 @@ class EGO500(object):
         self.setRobotState(RobotState.IDLE)
         self.pause(False)
         self.soundCheckLoad(False)
-
-    def moving(self):
-        self.rawSetActionType(ActionType.IDLE)
-        self.setRobotState(RobotState.MOVING)
 
     def send_lift(self, value):
         logging.info("send lift: " + str(value))

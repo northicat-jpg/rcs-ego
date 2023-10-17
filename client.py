@@ -110,6 +110,7 @@ class RCSClient(object):
             self.robot.avoid(data["value"])
         if cmd == "powerOk":
             self.poweron = False
+            logging.info("powerOk: " + str(self.poweron))
         if cmd == "switchMode":
             self.robot.switchMode(data["value"])
         if cmd == "close":
@@ -141,6 +142,7 @@ class RCSClient(object):
         if cmd == "platformOff":
             self.robot.platformOff()    
         if cmd == "relocation":
+            self.poweron = False
             point = data["point"]
             mapName = data["mapName"]
             self.robot.relocation(point, mapName)
