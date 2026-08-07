@@ -12,10 +12,11 @@ import logging
 from const import *
 from message import *
 import math, util, datetime, threading
-
+import websocket
+import json
 
 class EGO500(object):
-    def __init__(self, id, client, ip="192.168.31.8", port=9331, min_height=0.0):
+    def __init__(self, id, client, ip="192.168.31.7", port=9331, min_height=0.0):
         self.ip = ip
         self.port = port
         self.type = type
@@ -41,7 +42,8 @@ class EGO500(object):
         self.scanSuccess = False
         self.orderSuccess = False
         self.isStatic = True
-
+        self.taskStaticCount = 0
+        self.trafficStaticCount = 0
         self.status = {"id": self.id, "state": self.robotState.value, "online": True, "button00": 1, "button01": 1,
                        "energyLevel": 0, "currentSpeed": 0}
         self.status["defaultMaxSpeed"] = 1
@@ -52,6 +54,19 @@ class EGO500(object):
         t1.start()
         t2 = threading.Thread(target=self.loop_operation, name="LoopOperationThread")
         t2.start()
+
+        # 新增 WebSocket 配置（根据图片信息）
+        self.ws_url = "ws://192.168.31.7:1202"  # 图片中的服务器地址
+        self.ws = None
+        self._init_websocket()
+    
+    def _init_websocket(self):
+        """初始化 WebSocket 连接"""
+        try:
+            self.ws = websocket.create_connection(self.ws_url)
+            logging.info("WebSocket connected OK")
+        except Exception as e:
+            logging.error(f"WebSocket 连接失败: {e}")
 
     def loop_send(self):
         while True:
@@ -119,7 +134,60 @@ class EGO500(object):
         self.status["warn"] = self.warnText
         self.status["info"] = self.infoText
 
-        # logging.info("status: " + str(self.robotState))
+        # logging.info(str(self.status["currentTheta"]))
+
+        if self.robotState == RobotState.MOVED:
+            if (self.actionType == ActionType.WAIT_SHELVESADJUST):
+                self.setActionType(ActionType.IDLE)
+
+        # 有任务静止超过2分钟，报任务超时
+        if self.robotState == RobotState.MOVING:
+            if (abs(self.status["currentSpeed"]) > 0.02):
+                self.taskStaticCount = 0
+            else:
+                self.taskStaticCount = self.taskStaticCount + 1
+            if (self.taskStaticCount > 120):
+                # 如果有其他告警也不覆盖
+                if (not self.warnText):
+                    if(self.status["laserAvoid"]):
+                        self.warnText = "被挡住"
+                    else:
+                        self.warnText = "静止超时"
+            elif(self.status["mechanicalAvoid"]):
+                if (not self.warnText):
+                        self.warnText = "被碰撞"
+            elif(self.status["stopAvoid"]):
+                if (not self.warnText):
+                    self.warnText = "急停按下"
+            else:
+                if (self.warnText == "静止超时"):
+                    self.warnText = ""
+                if (self.warnText == "管制超时"):
+                    self.warnText = ""
+                if (self.warnText == "被挡住"):
+                    self.warnText = ""
+                if (self.warnText == "被碰撞"):
+                    self.warnText = ""
+                if (self.warnText == "急停按下"):
+                    self.warnText = ""
+        
+         # 开始移动就把错误清除
+        if ( abs(self.status["currentSpeed"]) > 0.1 ):
+            self.warnText = ""
+
+        if (self.status["trafficControl"]):
+            if (abs(self.status["currentSpeed"]) > 0.02):
+                self.trafficStaticCount = 0
+            else:
+                self.trafficStaticCount = self.trafficStaticCount + 1
+            if (self.trafficStaticCount > 360):
+                # 如果有其他告警也不覆盖
+                if (not self.warnText):
+                    self.warnText = "管制超时"
+            else:
+                if (self.warnText == "管制超时"):
+                    self.warnText = ""
+    # logging.info("status: " + str(self.robotState))
         # if(self.robotState == RobotState.IDLE):
         # logging.info("update status idle")
         # logging.info("status: " + str(self.status))
@@ -262,7 +330,26 @@ class EGO500(object):
 
             # 读码
             self.barcode = str(self.read_uint32(data, 226))
+            # 读取型号
             self.status["model"] = int(self.read_byte(data, 234))
+
+            # 反馈旋转角度
+            self.status["angle"] = self.read_float(data,239)
+            # logging.info("反馈角度："+str(self.status["angle"]))
+
+            # 急停标志
+            self.status["stopAvoid"] = self.read_byte(data,247) == 1
+
+            # 碰撞防撞
+            self.status["mechanicalAvoid"] = self.read_byte(data,252) == 1
+
+            # 激光防撞
+            self.status["laserAvoid"] = self.read_byte(data,257) == 1
+
+            # 充电电流
+            self.status["chargCurrent"] = self.read_float(data,262)
+
+
 
             # 0 255 空闲
             if (state == 255) or (state == 0):
@@ -271,6 +358,7 @@ class EGO500(object):
                     if self.robotState == RobotState.MOVING:
                         logging.info("change moved ,state " + str(state) + "robotState " + str(self.robotState))
                         self.setRobotState(RobotState.MOVED)
+
 
             #  1 运行 2生成路线
             elif (state == 1) or (state == 2):
@@ -326,11 +414,36 @@ class EGO500(object):
                 return
             if self.status["mapSwitchFlag"] == 2:
                 logging.info("切图中")
+                self.sound("4")
                 continue
             if (self.status["mapSwitchFlag"] == 1) and (self.status["mapIdentifier"] == mapName):
                 logging.info("切图成功: " + mapName)
+                self.sound("5")
                 self.setActionType(ActionType.IDLE)
                 return
+
+    # 初始化
+    def initialization(self,point):
+        self.setActionType(ActionType.RELOCATIONING)
+        self.send_initialization_point(point)
+        time.sleep(1)
+        self.send_initialization_start()
+        time.sleep(3)
+        self.setActionType(ActionType.IDLE)
+
+    def send_initialization_point(self, point):
+        sn = self.get_sn()
+        msg = WriteMessage(sn, None, None)
+        msg.pack_initialization_point(point)
+        self.send(msg)
+        logging.info("send initialization point " + str(point))
+
+    def send_initialization_start(self):
+        sn = self.get_sn()
+        msg = WriteMessage(sn, 0x1340, 0x01)
+        msg.pack_unsignedchar(0x01)
+        self.send(msg)
+
 
     def send_relocation_point(self, point):
         sn = self.get_sn()
@@ -362,8 +475,89 @@ class EGO500(object):
         t = threading.Thread(target=self.pick_loop, name="pick_loop")
         t.start()
 
+    def checkpick(self,angle):
+        t = threading.Thread(target=self.check_pick_loop, args=(angle,), name="check_pick_loop")
+        t.start()
+
+    def startTask(self, taskId, taskName):
+        logging.info("开始任务" + str(taskId))
+        if("入库" in taskName):
+            logging.info("入库开发语音播报")
+            self.sound("10")
+        if("补车" in taskName):
+            self.sound("15")
+            logging.info("补车开始语音播报")
+        if("出库" in taskName):
+            self.sound("9")
+            logging.info("出库开始语音播报")
+        if("空车" in taskName):
+            self.sound("16")
+            logging.info("空车开始语音播报")
+        if("库位搬运" in taskName):
+            self.sound("7")
+            logging.info("库位搬运播报")
+        if("到点" in taskName):
+            logging.info("到点播报")
+            self.sound("8")
+
+    def finshTask(self,taskId, taskName):
+        logging.info("任务完成" + str(taskId))
+        if("入库" in taskName):
+            logging.info("入库任务结束播报")
+            self.sound("20")
+        if("出库" in taskName):
+            logging.info("出库任务结束播报")
+            self.sound("19")
+
     def pick_loop(self):
-        logging.info("start pick loop")
+        logging.info("start pick loop ")
+        # 检测料架
+        self.setActionType(ActionType.PICKING)
+        time.sleep(1)
+        if (self.barcode == '0'):
+            self.soundCheckLoad(True)
+            self.warnText = '无法识别料车'
+        while (self.barcode == '0'):
+            time.sleep(1)
+            if (self.robotState == RobotState.IDLE):
+                if (self.warnText == "无法识别料车"):
+                    self.warnText = ""
+                return
+        if (self.warnText == "无法识别料车"):
+            self.warnText = ""
+        self.soundCheckLoad(False)
+        self.status["barCode"] = self.barcode
+        # 校准
+        logging.info("start check")
+        self.sound("14")
+        self.save_model(self.status["model"])
+        self.send_model(6)
+        time.sleep(1)
+        self.send_trigger_event("qrrun")
+        while (self.status["model"] == 6):
+            time.sleep(1)
+            if (self.robotState == RobotState.IDLE):
+                return
+        logging.info("model: " + str(self.status["model"]))
+        # logging.info("start checkangle")
+        # while (abs(angle - self.status["currentTheta"]) > 0.1):
+        #     self.warnText = "料架摆放错误"
+        #     logging.info("料架摆放错误")
+        #     time.sleep(1)
+        #     if (self.robotState == RobotState.IDLE):
+        #         return
+        # 顶升
+        logging.info("start lift")
+        self.sound("13")
+        self.send_lift(1)
+        while ((abs(self.status["currentHeight"]) <= 0.35)):
+            time.sleep(1)
+            if (self.robotState == RobotState.IDLE):
+                return
+        self.setActionType(ActionType.IDLE)
+
+    def check_pick_loop(self, angle):
+        logging.info("start pick loop "+str(angle))
         # 检测料架
         self.setActionType(ActionType.PICKING)
         time.sleep(1)
@@ -377,6 +571,7 @@ class EGO500(object):
         self.status["barCode"] = self.barcode
         # 校准
         logging.info("start check")
+        self.sound("14")
         self.send_model(6)
         time.sleep(1)
         self.send_trigger_event("qrrun")
@@ -385,6 +580,13 @@ class EGO500(object):
             if (self.robotState == RobotState.IDLE):
                 return
         logging.info("model: " + str(self.status["model"]))
+        logging.info("start checkangle")
+        while (abs(angle - self.status["currentTheta"]) > 0.1):
+            self.warnText = "料架摆放错误"
+            logging.info("料架摆放错误")
+            time.sleep(1)
+            if (self.robotState == RobotState.IDLE):
+                return
         # 顶升
         logging.info("start lift")
         self.send_lift(1)
@@ -393,6 +595,63 @@ class EGO500(object):
             if (self.robotState == RobotState.IDLE):
                 return
         self.setActionType(ActionType.IDLE)
+
+    def changeModel(self,value):
+        self.setActionType(ActionType.WAIT_CHANGE_MODEL)
+        self.send_model(value)
+        time.sleep(3);
+        self.setActionType(ActionType.IDLE)
+
+    def rotate_loop(self,value):
+        logging.info("send rotate: " + str(value))
+        self.setActionType(ActionType.WAIT_ROTATE)
+        if(value == 1.5707 or value == -1.5707):
+            value = value * -1
+        sn = self.get_sn()
+        msg = WriteMessage(sn, 0x688, 0x04)
+        msg.pack_float(value)
+        self.send(msg)
+        if (value != 0):
+            while (True):
+                # logging.info("反馈角度："+str(self.status["angle"]))
+                if (abs(self.status["angle"] - value) <= 0.02):
+                    self.setActionType(ActionType.IDLE)
+                    return
+                if (self.robotState == RobotState.IDLE):
+                    return
+        time.sleep(15)
+        self.setActionType(ActionType.IDLE)
+
+    def changeAvoidanceZone_loop(self,value,type):
+        self.setActionType(ActionType.WAIT_AVOID)
+        logging.info("send changeAvoidancceZone: " + str(value))
+        sn = self.get_sn()
+        msg = WriteMessage(sn, None, None)
+        msg.pack_change_avoidance(value)
+        self.send(msg)
+        time.sleep(2)
+        if(type=='2' or type == '3'):
+            sn = self.get_sn()
+            msg = WriteMessage(sn, None, None)
+            data = [1,1,1,1,0,0,0,0,0]
+            msg.pack_shield_shelves(data)
+            self.send(msg)
+            time.sleep(2)
+        else:
+            sn = self.get_sn()
+            msg = WriteMessage(sn, None, None)
+            data = [0, 0, 0, 0, 0, 0, 0, 0, 0]
+            msg.pack_shield_shelves(data)
+            self.send(msg)
+            time.sleep(2)
+        self.setActionType(ActionType.IDLE)
+
+    def save_model(self,value):
+        logging.info("save model: " + str(value))
+        sn = self.get_sn()
+        msg = WriteMessage(sn, 0x1011, 0x01)
+        msg.pack_unsignedchar(value)
+        self.send(msg)
 
     def send_model(self, value):
         logging.info("send model: " + str(value))
@@ -438,7 +697,6 @@ class EGO500(object):
 
     # 移动
     def route(self, points):
-        logging.info("route points:" + str(points))
         endIndex = len(points) - 1
         points[0]["kind"] = 0  # 起始点
         points[endIndex]["kind"] = 3  # 结束点
@@ -462,8 +720,13 @@ class EGO500(object):
                 points.insert(index, point_new)
 
         for j in range(0, len(points)):
+            if (self.status["model"] == 3):
+                points[j]["x"] = points[j]["qrX"]
+                points[j]["y"] = points[j]["qrY"]
+                points[j]["theta"] = points[j]["qrTheta"]
             self.write_point(points[j]["kind"], points[j], j)
 
+        logging.info("route points:" + str(points))
         # 开始移动
         logging.info("write start points ")
         self.write_start()
@@ -498,10 +761,13 @@ class EGO500(object):
         self.setActionType(ActionType.SCANNING)
         if (self.status["barCode"] == '0'):
             self.soundCheckLoad(True)
+            self.warnText = "没有料架"
         else:
             self.soundCheckLoad(False)
             time.sleep(1)
             self.setActionType(ActionType.IDLE)
+            if (self.warnText == "没有料架"):
+                self.warnText = ""
 
     def soundCheckLoad(self, sound):
         sn = self.get_sn()
@@ -573,25 +839,29 @@ class EGO500(object):
         self.setRobotState(RobotState.IDLE)
         self.pause(False)
         self.soundCheckLoad(False)
+        # self.sound("1")
+
 
     def send_lift(self, value):
         logging.info("send lift: " + str(value))
         # if(value < self.min_height):
         #     value = self.min_height
         sn = self.get_sn()
-        msg = WriteMessage(sn, 0x680, 0x04)
-        msg.pack_float(value)
+        if(value == -1):
+            self.sound("3")
+            msg = WriteMessage(sn, 0x2b0, 0x04)
+            msg.pack_string("downFork")
+
+        if(value == 1):
+            self.sound("2")
+            msg = WriteMessage(sn, 0x2b0, 0x04)
+            msg.pack_string("upFork")
         self.send(msg)
 
     def rotate(self, value):
-        logging.info("send rotate: " + str(value))
-        self.setActionType(ActionType.WAIT_ROTATE)
-        sn = self.get_sn()
-        msg = WriteMessage(sn, 0x688, 0x04)
-        msg.pack_float(value)
-        self.send(msg)
-        time.sleep(5)
-        self.setActionType(ActionType.IDLE)
+        t = threading.Thread(target=self.rotate_loop, args=(value,),name="rotate_loop")
+        t.start()
+
 
     def platformOn(self):
         self.setActionType(ActionType.WAIT_JACKING)
@@ -621,9 +891,42 @@ class EGO500(object):
         time.sleep(2)
         self.setActionType(ActionType.IDLE)
 
+    def changeAvoidanceZone(self,value,type):
+        # self.setActionType(ActionType.WAIT_AVOID)
+        # logging.info("send changeAvoidancceZone: " + str(value))
+        # sn = self.get_sn()
+        # msg = WriteMessage(sn, None, None)
+        # msg.pack_change_avoidance(value)
+        # self.send(msg)
+        # time.sleep(2)
+        # self.setActionType(ActionType.IDLE)
+        t = threading.Thread(target=self.changeAvoidanceZone_loop, args=(value,type),name="changeAvoidanceZone_loop")
+        t.start()
+
+
+    def shieldShelves(self,value):
+        self.setActionType(ActionType.WAIT_shield)
+        logging.info("send shieldShelves: " + str(value))
+        sn = self.get_sn()
+        msg = WriteMessage(sn, None, None)
+        msg.pack_shield_shelves(value)
+        self.send(msg)
+        time.sleep(2)
+        self.setActionType(ActionType.IDLE)
+
+    def shelvesAdjust(self,value):
+        self.setActionType(ActionType.WAIT_SHELVESADJUST)
+        logging.info("send shelvesAdjust: " + str(value))
+        sn = self.get_sn()
+        msg = WriteMessage(sn, 0x343, 0x01)
+        msg.pack_int(value)
+        self.send(msg)
+        # time.sleep(1)
+        # self.setActionType(ActionType.IDLE)
+
     def send_jackingRotation(self, value):
         sn = self.get_sn()
-        msg = WriteMessage(sn, 0x341, 0x01)
+        msg = WriteMessage(sn, 0x2900, 0x01)
         msg.pack_int(value)
         self.send(msg)
 
@@ -637,8 +940,10 @@ class EGO500(object):
         if (value == 1):
             self.setActionType(ActionType.LIFTING)
         elif (value == -1):
-            self.setActionType(ActionType.WAIT_DOWN)
+            self.setActionType(ActionType.LIFTING)
         self.send_lift(value)
+        time.sleep(10)
+        self.setActionType(ActionType.IDLE)
 
     def spin(self, value, wait):
         logging.info("send lift: " + str(value) + " " + str(wait))
@@ -707,24 +1012,55 @@ class EGO500(object):
         msg.pack_float(value)
         self.send(msg)
 
-    def speed(self, type, value):
+    def speed(self, value):
         logging.info("发送命令 设置速度")
         sn = self.get_sn()
-        msg = WriteMessage(sn, 0x110, 0x04)
+        msg = WriteMessage(sn, 0x118, 0x04)
         msg.pack_float(value)
         self.send(msg)
 
     def move(self, value):
         logging.info("发送命令 速度 " + str(value))
-        sn = self.get_sn()
-        msg = WriteMessage(sn, 0x40, 0x04)
-        msg.pack_float(value)
-        self.send(msg)
+        # sn = self.get_sn()
+        # msg = WriteMessage(sn, 0x40, 0x04)
+        # msg.pack_float(value)
+        # self.send(msg)
+
+        if value > 0:
+            speed = 1
+        else:
+            speed = -1
+
+
+        if not self.ws or not self.ws.connected:
+            self._init_websocket()  # 断线重连
+        
+        # 构建符合图片协议的 JSON 消息
+        cmd = {
+            "packet": {
+                "cmd": "region",
+                "region": "cmd_vel",
+                "index": 1
+            },
+            "msg": {
+                "xvel": speed,
+                "yvel": 0,        # Y方向固定为0
+                "thetavel": 0,
+                "isRemote": True    # 标记远程控制
+            }
+        }
+        
+        try:
+            self.ws.send(json.dumps(cmd))
+            logging.info(f"发送移动指令: {cmd}")
+        except Exception as e:
+            logging.error(f"指令发送失败: {e}")
+
 
     def reset(self):
-        logging.info("发送命令 手动模式")
+        logging.info("发送命令 复位")
         sn = self.get_sn()
-        msg = WriteMessage(sn, 0x3c, 0x01)
+        msg = WriteMessage(sn, 0x1800, 0x01)
         msg.pack_unsignedchar(0x01)
         self.send(msg)
 
@@ -744,6 +1080,18 @@ class EGO500(object):
         else:
             msg.pack_unsignedchar(0x01)
         self.send(msg)
+
+    
+    def pauseTask(self, isPause):
+        logging.info("send cmd pauseTask: " + str(isPause))
+        sn = self.get_sn()
+        msg = WriteMessage(sn, 0x1231, 0x01)
+        if (isPause):
+            msg.pack_unsignedchar(0x00)
+        else:
+            msg.pack_unsignedchar(0x01)
+        self.send(msg)
+
 
     def check_pause(self):
         while (self.robotState != RobotState.MOVING):
@@ -786,7 +1134,7 @@ class EGO500(object):
                 s.sendto(message, target)
                 s.settimeout(0.5)
                 data, server_addr = s.recvfrom(1024)
-                logging.info("raw response " + data.hex())
+                # logging.info("raw response " + data.hex())
                 # 04 写回复
                 if (data[2] == 0x04) & (data[3] == message[3]):
                     self.sendSuccess = True
@@ -804,7 +1152,11 @@ class EGO500(object):
 
 if __name__ == '__main__':
     agv = EGO500("dkfjkdf", None, ip="192.168.31.7")
-    agv.relocation()
+
+    val = [0,1,0,0]
+    agv.changeAvoidanceZone(val)
+
+
 
     # agv.read_test()
     # agv.relocation(point01)

@@ -1,0 +1,31 @@
+# Python 缓存与编译产物
+__pycache__/
+*.py[cod]
+
+# 日志文件
+*.log
+*.log.*
+
+# 本地配置（含机器人地址、密钥等敏感信息）
+config.json
+conf/*.json
+
+# 构建产物
+dist/
+build/
+*.spec
+
+# 虚拟环境
+venv/
+.venv/
+
+# 本地依赖包
+*.whl
+
+# IDE 配置
+.idea/
+.vs/
+
+# 系统文件
+.DS_Store
+Thumbs.db

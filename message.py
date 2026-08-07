@@ -1,6 +1,6 @@
 #!/usr/bin/python
 # -*- coding:utf-8 -*-
-
+import logging
 import struct
 import util
 class Message(object):
@@ -113,6 +113,17 @@ class Message(object):
         self.data = util.calc_crc16(data) + data
         return self.data
 
+    def pack_string(self, val):
+        data = b''
+        data += struct.pack("<B", self.cmd)
+        data += struct.pack("<B", self.sn)
+        data += struct.pack("<H", self.adr)
+        data += struct.pack("<H", 0x10)
+        data += struct.pack('<16s', val.encode())
+        self.data = util.calc_crc16(data) + data
+        return self.data
+
+
     def pack_point(self, kind, point, seq, total):
         data = b''
         # print("pack point " +  str(point))
@@ -217,6 +228,58 @@ class Message(object):
 
         self.data = util.calc_crc16(data) + data
         return self.data
+    
+    def pack_initialization_point(self,point):
+        data = b''
+        data += struct.pack("<B", self.cmd)
+        data += struct.pack("<B", self.sn)
+
+        # x y theta
+        data += struct.pack('<H', 0x13f0)
+        data += struct.pack('<H', 0x0c)
+        data += struct.pack('<f', point["x"])
+        data += struct.pack('<f', point["y"])
+        data += struct.pack('<f', point["theta"])
+
+        self.data = util.calc_crc16(data) + data
+        return self.data
+
+    def pack_change_avoidance(self,value):
+        data = b''
+        data += struct.pack("<B", self.cmd)
+        data += struct.pack("<B", self.sn)
+
+        data += struct.pack('<H', 0xc08)
+        data += struct.pack('<H', 0x04)
+        data += struct.pack('<b', value[0])
+        data += struct.pack('<b', value[1])
+        data += struct.pack('<b', value[2])
+        data += struct.pack('<b', value[3])
+
+        self.data = util.calc_crc16(data) + data
+        logging.info(self.data.hex())
+        return self.data
+
+    def pack_shield_shelves(self,value):
+        data = b''
+        data += struct.pack("<B", self.cmd)
+        data += struct.pack("<B", self.sn)
+
+        data += struct.pack('<H', 0xc00)
+        data += struct.pack('<H', 0x08)
+        data += struct.pack('<b', value[0])
+        data += struct.pack('<b', value[1])
+        data += struct.pack('<b', value[2])
+        data += struct.pack('<b', value[3])
+        data += struct.pack('<b', value[4])
+        data += struct.pack('<b', value[5])
+        data += struct.pack('<b', value[6])
+        data += struct.pack('<b', value[7])
+
+        self.data = util.calc_crc16(data) + data
+        logging.info(self.data.hex())
+        return self.data
+
 
     def pack_scan(self):
         data = b''
@@ -268,6 +331,7 @@ class Message(object):
  
         # x y theta
         data += struct.pack("<H", 0x100)
+        # data += struct.pack("<H", 0x800)
         data += struct.pack("<H", 0x0c)
         
         # 电压
@@ -296,6 +360,7 @@ class Message(object):
 
         # 地图名称 15长度
         data += struct.pack("<H", 0x320)
+        # data += struct.pack("<H", 0x812)
         data += struct.pack("<H", 0x0f)
 
         data += struct.pack("<H", 0x340)
@@ -354,7 +419,7 @@ class Message(object):
         # data += struct.pack("<H", 0x04)
 
         # 读码
-        data += struct.pack("<H", 0x180)
+        data += struct.pack("<H", 0x190)
         data += struct.pack("<H", 0x04)
 
          # 读取型号
@@ -364,6 +429,33 @@ class Message(object):
         # 反馈旋转角度
         data += struct.pack("<H", 0x694)
         data += struct.pack("<H", 0x04)
+
+        # 急停标志
+        data += struct.pack("<H", 0x150)
+        data += struct.pack("<H", 0x01)
+
+        # 碰撞防撞
+        data += struct.pack("<H", 0x151)
+        data += struct.pack("<H", 0x01)
+
+        # 激光防撞
+        data += struct.pack("<H", 0x152)
+        data += struct.pack("<H", 0x01)
+
+        # 充电电流
+        data += struct.pack("<H", 0x80)
+        data += struct.pack("<H", 0x04)
+
+        # #二维码导航下 x y theta
+        # data += struct.pack("<H", 0x800)
+        # data += struct.pack("<H", 0x0c)
+        #
+        # #二维码导航下的当前地图名称
+        # data += struct.pack("<H", 0x812)
+        # data += struct.pack("<H", 0x0f)
+
+
+
 
         # print(data)
         self.data =util.calc_crc16(data) + data

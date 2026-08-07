@@ -6,7 +6,7 @@ import logging,time
 import re
 from const import *
 import json
-
+import threading
 
 class Ego500Simulator(object):
 
@@ -21,6 +21,7 @@ class Ego500Simulator(object):
         # 状态初始化
         self.init_status()
         self.commandStart = True
+        self.status["barcode"] = 9
 
       # 初始状态
     def init_status(self):
@@ -38,7 +39,7 @@ class Ego500Simulator(object):
         self.status["currentHeight"] = 0 # height
         self.status["currentYaw"] = 0 # yaw   
         self.status["energyVoltage"] = 2.47 + random.random() * 10 # voltage 
-        self.status["energyLevel"] = 29
+        self.status["energyLevel"] = 80
         self.status["mapIdentifier"] = self.startMapIdentifier
         self.robotState = RobotState.IDLE
         self.actionType = ActionType.IDLE
@@ -49,7 +50,7 @@ class Ego500Simulator(object):
         self.status["defaultMaxSpeed"] = 1
         self.status["maxSpeed"] = 1
         self.status["armAvoid"] = False
-        self.status["barCode"] = "2429423909234"
+        self.status["barCode"] = "9"
         self.status["plateAvoid"] = False
         self.status["localize"] = True
         self.status["laserClose"] = False
@@ -220,7 +221,6 @@ class Ego500Simulator(object):
                 self.points.pop(0)
         if  (self.robotState == RobotState.MOVING) & (len(self.points) == 0 ): # 没有点要走
             self.robotState = RobotState.MOVED # IDLE
-        
 
     def sign(self, s, c, t):
         return (t-s)/(abs(t-s))
@@ -324,12 +324,46 @@ class Ego500Simulator(object):
     def charge(self):
         self.robotState = RobotState.CHARGING
 
-    def relocation(self, point, wait):
+    def relocation(self, point, mapName):
+
         self.goPoint(point)
         logging.info("relocation", self.status)
-        self.setActionType(ActionType.LOCATIONING)
-        time.sleep(1)
+        self.setActionType(ActionType.RELOCATIONING)
+        self.status["mapIdentifier"] = mapName
+        time.sleep(2)
         self.idle()
+
+    def startTask(self, taskId, taskName):
+        logging.info("开始任务" + str(taskId))
+        if("入库" in taskName):
+            logging.info("入库开发语音播报")
+            self.sound("10")
+        if("补车" in taskName):
+            self.sound("15")
+            logging.info("补车开始语音播报")
+        if("出库" in taskName):
+            self.sound("9")
+            logging.info("出库开始语音播报")
+        if("空车" in taskName):
+            self.sound("16")
+            logging.info("空车开始语音播报")
+        if("库位搬运" in taskName):
+            self.sound("7")
+            logging.info("库位搬运播报")
+        if("到点" in taskName):
+            logging.info("到点播报")
+            self.sound("8")
+
+    def finshTask(self,taskId, taskName):
+        logging.info("任务完成" + str(taskId))
+        if("入库" in taskName):
+            logging.info("入库任务结束播报")
+            self.sound("20")
+        if("出库" in taskName):
+            logging.info("出库任务结束播报")
+            self.sound("19")
+        if("库位搬运" in taskName):
+            logging.info("库位搬运结束")
 
     # 转向
     def turn(self, value):
@@ -348,16 +382,20 @@ class Ego500Simulator(object):
     
     # 升降
     def lift(self, value, wait):
-        logging.info("发送命令 升降 " + str(value)) 
-        self.status["currentHeight"] = value
-         # 必须处于伸出状态才能抬升
-        if (self.forkState != ForkState.FORKOUT):
-            logging.info("not forkout state, can not lift")
-            return
-        if wait:
-            self.setActionType(ActionType.START_WAIT_LIFTING)
-            time.sleep(2)
+        logging.info("send lift: " + str(value) + " " + str(wait))
+        logging.info("current height: " + str(self.status["currentHeight"]))
+        # if(abs(self.status["currentHeight"] - value) <= 0.02):
+        #     self.setActionType(ActionType.IDLE)
+        #     return
+        # if (value == 1):
+        #     self.setActionType(ActionType.LIFTING)
+        # elif (value == -1):
+        #     self.setActionType(ActionType.WAIT_DOWN)
+        # self.send_lift(value)
         self.setActionType(ActionType.IDLE)
+
+
+
 
     def liftByInFork(self, value, wait):
         logging.info("发送命令 升降 " + str(value)) 
@@ -387,6 +425,12 @@ class Ego500Simulator(object):
         time.sleep(1) 
         self.forkState = ForkState.FORKOUT
 
+    def rotate(self, value):
+        logging.info("send rotate: " + str(value))
+        self.setActionType(ActionType.WAIT_ROTATE)
+        time.sleep(2)
+        self.setActionType(ActionType.IDLE)
+
     # 缩回
     def inFork(self, wait):
         logging.info("发送命令 缩回") 
@@ -396,8 +440,10 @@ class Ego500Simulator(object):
         self.forkState = ForkState.FORKIN
         self.setActionType(ActionType.IDLE)
 
-    def avoid(self, type, value):
+    def avoid(self, value):
         logging.info("发送命令 设置防撞")
+        self.setActionType(ActionType.AVOID)
+        time.sleep(2)
         self.setActionType(ActionType.IDLE)
 
 
@@ -426,7 +472,33 @@ class Ego500Simulator(object):
             self.robotState = RobotState.IDLE
 
         
-        
+    def pick(self,angle):
+        logging.info("start pick loop")
+        time.sleep(1)
+        self.setActionType(ActionType.IDLE)
+
+    def platformOn(self):
+        logging.info("发送命令平台开")
+        self.setActionType(ActionType.WAIT_JACKING)
+        time.sleep(2)
+        self.setActionType(ActionType.IDLE)
+
+    def platformOff(self):
+        logging.info("发送命令平台关")
+        self.setActionType(ActionType.WAIT_JACKING)
+        time.sleep(2)
+        self.setActionType(ActionType.IDLE)
+
+    def pick_loop(self, angle):
+        logging.info("start pick loop")
+        # 检测料架
+        self.setActionType(ActionType.PICKING)
+        time.sleep(1)
+        while (self.status["angle"] != angle):
+            time.sleep(1)
+            if (self.robotState == RobotState.IDLE):
+                return
+        self.setActionType(ActionType.IDLE)
 
 if __name__ == '__main__':
     agv = Ego500Simulator("dkfjkdf", "192.168.1.103", 9331)

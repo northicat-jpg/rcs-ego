@@ -48,8 +48,11 @@ class RCSClient(object):
                 point["id"] = int(route["originalId"])
                 point["x"] = route["x"]
                 point["y"] = route["y"]
+                point["theta"] = route["theta"]
                 point["kind"] = 1
-                point["theta"] = route["theta"] 
+                # point["qrX"] = route["qrX"]
+                # point["qrY"] = route["qrY"]
+                # point["qrTheta"] = route["qrTheta"]
                 point["height"] = -1
                 point["action"] = 6
                 point["line"] = 0
@@ -106,6 +109,10 @@ class RCSClient(object):
             self.robot.turn(float(theta))
         if cmd == "pause":
             self.robot.pause(True)
+        if cmd == "pauseTask":
+            self.robot.pauseTask(True)
+        if cmd == "continueTask":
+            self.robot.pauseTask(False)
         if cmd == "avoid":
             self.robot.avoid(data["value"])
         if cmd == "powerOk":
@@ -137,6 +144,16 @@ class RCSClient(object):
             self.robot.qrrun()
         if cmd == "pick":
             self.robot.pick()
+        if cmd == "checkpick":
+            self.robot.checkpick(data["angle"])
+        if cmd == "startTask":
+            taskId = data["taskId"]
+            taskName = data["taskName"]
+            self.robot.startTask(taskId, taskName)
+        if cmd == "finshTask":
+            taskId = data["taskId"]
+            taskName = data["taskName"]
+            self.robot.finshTask(taskId, taskName)
         if cmd == "platformOn":
             self.robot.platformOn()
         if cmd == "platformOff":
@@ -147,6 +164,9 @@ class RCSClient(object):
             mapName = data["mapName"]
             self.robot.relocation(point, mapName)
             # self.robot.textrelocation()
+        if cmd == "initialization":
+            point = data["point"]
+            self.robot.initialization(point)
         if cmd == "switchArea":
             channel = data["channel"]
             self.robot.switchArea(channel)
@@ -163,6 +183,14 @@ class RCSClient(object):
             self.robot.rotate(data["value"])
         if cmd == "jackingRotation":
             self.robot.jackingRotation(data["value"])
+        if cmd == "shelvesAdjust":
+            self.robot.shelvesAdjust(data["value"])
+        if cmd == "changeAvoidancceZone":
+            self.robot.changeAvoidanceZone(data["value"],data["type"])
+        if cmd == "shieldShelves":
+            self.robot.shieldShelves(data["value"])
+        if cmd == "changModel":
+            self.robot.changeModel(data["value"])
 
     def network_fail(self):
         logging.info("network fail")
@@ -176,6 +204,14 @@ class RCSClient(object):
         logging.info("client pause")
         self.robot.pause(True)
 
+    def pauseTask(self):
+        logging.info("client pause")
+        self.robot.pauseTask(True)
+    
+    def normal(self):
+        logging.info("client normal")
+        self.robot.pauseTask(False)
+        
     def continueWork(self):
         logging.info("client continue work")
         self.robot.pause(False)
@@ -205,6 +241,10 @@ class RCSClient(object):
             status["version"] = version
             statusJson = json.dumps(status)
             self.stomp.send("/rcs/status", body=statusJson)
+            # logging.info("状态获取正常")
+        else:
+            logging.info("stomp连接失败")
+
 
     def publish_message(self, type, content):
         try:

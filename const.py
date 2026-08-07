@@ -29,6 +29,10 @@ class ActionType(Enum):
     PICKING = 25
     WAIT_DOWN = 26          # 等待下降
     WAIT_ROTATE = 27
+    WAIT_SHELVESADJUST = 28
+    WAIT_AVOID = 29
+    WAIT_shield = 30
+    WAIT_CHANGE_MODEL = 31
 
 
 class WarnType(Enum):
